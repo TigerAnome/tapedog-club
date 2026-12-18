@@ -24,6 +24,8 @@ dialog{width:min(90vw,380px);text-align:center;background:#2a1e38;color:var(--in
 <style>
 #mainnet-mint{margin-top:14px}
 #mainnet-mint h2{font-size:1rem;margin:0 0 6px}
+.mint-flow-meter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 0}.mint-flow-meter i{height:4px;border-radius:8px;background:var(--line)}.mint-flow-meter i[data-done=true]{background:#81c48d}.mint-flow-meter i[data-active=true]{background:#ffe09b;box-shadow:0 0 8px #ffe09b66}
+.mint-flow{list-style:none;margin:12px 0;padding:0;display:grid;gap:5px}.mint-flow li{display:flex;align-items:center;gap:.58em;padding:5px 8px;border-inline-start:2px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.3}.mint-flow li[aria-current=step]{background:#3c2d26;border-color:#ffe09b;color:#ffe09b;font-weight:750}.mint-flow li[data-done=true]{border-color:#81c48d;color:#bbefba}.mint-flow .flow-mark{font-variant-numeric:tabular-nums;min-width:1.65em;color:inherit}.mint-flow[hidden]{display:none}
 #mainnet-mint p{font-size:.82rem;color:var(--muted);line-height:1.5;margin:8px 0}
 #mainnet-mint [hidden]{display:none}#mainnet-mint .mainnet-network-help{margin:10px 0;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}#mainnet-mint .mainnet-network-help summary{cursor:pointer;color:#ffdfa2}
 #mainnet-mint .mint-result-card{display:grid;width:min(100%,160px);aspect-ratio:1;position:relative;text-align:center;margin:14px auto;overflow:hidden;border-radius:9px;background:#291226;isolation:isolate}
@@ -128,18 +130,41 @@ const copy={
  vi:['Đúc trên mạng chính BSC','Khoảng 1 USD quy đổi sang BNB, chưa gồm phí mạng. Nếu giá tăng, hãy lấy báo giá mới.','Kết nối ví và đúc','Thử đúc lại','Xác nhận trong ví','Kiểm tra giao dịch','Chưa mở đúc trên mạng chính.','Mở trang bằng trình duyệt của TokenPocket (TP) hoặc ví tương thích.','Chuyển ví sang mạng chính BSC (56) rồi kết nối lại.','Ví hoặc mạng đã thay đổi. Hãy kết nối lại.','Không xác minh được triển khai. Chưa gửi giao dịch.','Báo giá đã đổi hoặc hết hạn. Hãy xem lại báo giá mới.','Đã gửi yêu cầu đến ví. Đừng thanh toán lại khi chưa biết kết quả.','Đã hủy yêu cầu ví.','Đã xác nhận thẻ trên chuỗi.','Tạm thời không đọc được ảnh. Xem thẻ đã đúc trên trình khám phá blockchain.','Xem hợp đồng mạng chính','Vào trò chơi','Phí mạng ước tính','Số tiền đúc tối đa','Giao dịch thất bại. Hãy lấy báo giá mới để thử lại.','Thêm hoặc chuyển mạng chính thủ công trong TP','Trong TP, chọn BNB Smart Chain (BNB), rồi mở lại trang.','Không đọc được dữ liệu mạng, báo giá hoặc phí ước tính. Vui lòng thử lại sau.']
 };
 const resumeCopy={"zh":["錢包已取消，沒有送出鑄造。可重新點擊。","先前請求已過期，未偵測到待處理交易。可以重新鑄造。","錢包未回傳交易編號。請勿重複確認；請求逾期後會再核對鏈上狀態。"],"en":["Cancelled in wallet. No mint was submitted. You can try again.","The previous request expired and no pending transaction was detected. You can try again.","The wallet has not returned a transaction hash. Do not approve twice. The page will check again after expiry."],"ja":["ウォレットでキャンセルしました。発行は送信されていません。再試行できます。","以前のリクエストが期限切れになり、保留中の取引は検出されませんでした。再試行できます。","ウォレットから取引ハッシュが返っていません。二重に承認せず、有効期限後の再確認をお待ちください。"],"ko":["지갑에서 취소했습니다. 발급은 전송되지 않았으며 다시 시도할 수 있습니다.","이전 요청이 만료되었고 대기 중인 거래가 감지되지 않았습니다. 다시 시도할 수 있습니다.","지갑이 거래 해시를 반환하지 않았습니다. 중복 승인하지 마세요. 만료 후 다시 확인합니다."],"vi":["Bạn đã hủy trong ví. Giao dịch đúc chưa được gửi và bạn có thể thử lại.","Yêu cầu trước đã hết hạn và không phát hiện giao dịch đang chờ. Bạn có thể thử lại.","Ví chưa trả về mã giao dịch. Không xác nhận hai lần. Trang sẽ kiểm tra lại khi yêu cầu hết hạn."]};
+const flowCopy={
+zh:['鑄造進度','檢查錢包','檢查 BNB 餘額','準備支付','正在支付','上鏈確認，鑄造完成','等待你在錢包確認','交易已送出，等待上鏈確認','尚未取得交易編號，正在核對'],
+en:['Mint progress','Check wallet','Check BNB balance','Prepare payment','Payment','Confirmed on-chain · Mint complete','Waiting for your wallet confirmation','Transaction sent · Waiting for confirmation','No transaction hash yet · Checking status'],
+ja:['発行の進捗','ウォレットを確認','BNB残高を確認','支払いを準備','支払い','オンチェーン確認・発行完了','ウォレットでの確認を待機中','取引を送信済み・確認待ち','取引ハッシュ未取得・確認中'],
+ko:['발급 진행 상황','지갑 확인','BNB 잔액 확인','결제 준비','결제 진행','온체인 확인 · 발급 완료','지갑에서 사용자 확인 대기 중','거래 전송 완료 · 온체인 확인 대기','거래 해시 확인 중'],
+vi:['Tiến trình đúc','Kiểm tra ví','Kiểm tra số dư BNB','Chuẩn bị thanh toán','Đang thanh toán','Đã xác nhận trên chuỗi · Đúc xong','Đang chờ bạn xác nhận trong ví','Đã gửi giao dịch · Đang chờ xác nhận','Chưa có mã giao dịch · Đang kiểm tra']
+};
 function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereum}) {
   const lang=document.documentElement.lang;
   const locale=lang==='zh-Hant'?'zh':lang;
   const t=copy[locale]??copy.en, resume=resumeCopy[locale]??resumeCopy.en;
   const el=(tag,value,cls)=>Object.assign(document.createElement(tag),{textContent:value,...(cls?{className:cls}:{})});
+  const f=flowCopy[locale]??flowCopy.en;
+  const flow=el('ol','','mint-flow');flow.setAttribute('aria-label',f[0]);
+  const meter=el('div','','mint-flow-meter');meter.setAttribute('aria-hidden','true');
+  const marks=Array.from({length:5},()=>el('i',''));meter.append(...marks);
+  const flowItems=f.slice(1,6).map((label,i)=>{
+    const li=el('li','');const mark=el('span',String(i+1).padStart(2,'0'),'flow-mark');mark.setAttribute('aria-hidden','true');
+    const name=el('span',label);li.append(mark,name);flow.append(li);return {li,mark,name};
+  });
+  const flowStage=(step,phase=0)=>flowItems.forEach(({li,mark,name},i)=>{
+    const number=i+1,done=step>number;
+    if(step===number)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+    li.setAttribute('data-done',String(done));marks[i].setAttribute('data-done',String(done));marks[i].setAttribute('data-active',String(step===number));
+    mark.textContent=done?'✓':String(number).padStart(2,'0');
+    name.textContent=number===4&&step===4&&phase?' '+f[5+phase]:f[number];
+  });
+  flowStage(0);
   const status=el('p','');status.setAttribute('role','status');
   const info=el('p','');info.setAttribute('aria-live','polite');
   const button=el('button',t[2],'cta');button.type='button';
   const result=el('div','');
   const manual=el('details','','mainnet-network-help');
   manual.append(el('summary',t[21]),el('p',t[22]),el('p','BNB Smart Chain · 56 · BNB'),el('p','RPC: '+rpcURL),el('p','Explorer: '+explorer));
-  root.replaceChildren(el('h2',t[0]),el('p',t[1]),button,info,status,result,manual);
+  root.replaceChildren(el('h2',t[0]),el('p',t[1]),button,meter,flow,info,status,result,manual);
   if(!configReady(c)){ button.disabled=true;status.textContent=t[6];return; }
   let p,account='',epoch=0,busy=false,poll,quote;
   const costBadge=document.querySelector('.cost');
@@ -159,7 +184,7 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
   };
   const stop=()=>{clearTimeout(poll);};
   const reset=()=>{
-    epoch++;account='';stop();clearQuote();onStep(1);result.replaceChildren();button.hidden=false;button.textContent=t[2];setStatus(9);
+    epoch++;account='';stop();clearQuote();onStep(1);flowStage(0);result.replaceChildren();button.hidden=false;button.textContent=t[2];setStatus(9);
   };
   const select=()=>{
     if(p)return p;
@@ -187,7 +212,7 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
     const [owner,locked]=await Promise.all([num(S.owner+suffix),num(S.locked+suffix)]);
     if(owner!==BigInt(a)||locked!==1n)throw Error('wallet');
     let image;try{image=extractImage(await read(S.uri+suffix));}catch{}
-    await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();onStep(3);button.hidden=true;setStatus(image?14:15);
+    await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();onStep(3);flowStage(6);button.hidden=true;setStatus(image?14:15);
     const idLabel='EU-'+id.toString().padStart(6,'0');
     const card=el('div','','mint-result-card');
     if(image){
@@ -221,20 +246,21 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
     if(hash(pending.tx)){
       const receipt=await pendingRead('eth_getTransactionReceipt',[pending.tx]);
       if(receipt&&equal(receipt.from,a)&&equal(receipt.to,c.contract)&&BigInt(receipt.status)===0n){
-        localStorage.removeItem(key(a));clearQuote();button.textContent=t[3];setStatus(20);return true;
+        localStorage.removeItem(key(a));clearQuote();flowStage(0);button.textContent=t[3];setStatus(20);return true;
       }
     }
-    button.textContent=t[5];clearQuote();status.textContent=hash(pending.tx)?t[12]:resume[2];
+    button.textContent=t[5];clearQuote();flowStage(4,hash(pending.tx)?2:3);status.textContent=hash(pending.tx)?t[12]:resume[2];
     result.replaceChildren(...(hash(pending.tx)?[link(t[5],explorer+'tx/'+pending.tx)]:[]));
     waitForReceipt(e,a);
     const [now,latest,queued]=await Promise.all([readHead(),...['latest','pending'].map(tag=>pendingRead('eth_getTransactionCount',[a,tag]).then(BigInt))]);
     // After the on-chain expiry an old mint request cannot pay the mint amount. Don't retry while any nonce is queued.
     if(now>BigInt(pending.deadline)&&latest===queued){
-      await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();result.replaceChildren();button.textContent=t[3];status.textContent=resume[1];return true;
+      await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();result.replaceChildren();flowStage(0);button.textContent=t[3];status.textContent=resume[1];return true;
     }
     return true;
   };
   const getQuote=async(e,a)=>{
+    flowStage(2);
     const [cost,head,gasPrice]=await Promise.all([num(S.quote),readHead(),rpc('eth_gasPrice').then(BigInt)]);
     if(cost<=0n||gasPrice<=0n)throw Error('quote');
     const q={cost,deadline:head+90n};
@@ -248,7 +274,8 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
   };
   button.addEventListener('click',async()=>{
     if(busy)return;
-    if(!select()){setStatus(7);return;}
+    flowStage(1);
+    if(!select()){flowStage(0);setStatus(7);return;}
     busy=true;button.disabled=true;status.textContent='';
     try{
       if(!await network()){
@@ -261,7 +288,7 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
             if(!await network())await rpc('wallet_switchEthereumChain',[{chainId:chain}]);
           }
           if(!await network())throw Error('wallet');
-        }catch(err){manual.open=true;setStatus(userRejected(err)?13:8);return;}
+        }catch(err){flowStage(0);manual.open=true;setStatus(userRejected(err)?13:8);return;}
       }
       if(!account){
         const [a]=await rpc('eth_requestAccounts');
@@ -271,12 +298,13 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
       const e=epoch,a=account,k=key(a);
       if(await refresh(e,a))return;
       if(!quote)await getQuote(e,a);
+      flowStage(3);
       await verify();
       const q=quote;
       const [cost,head,latest,queued]=await Promise.all([num(S.quote),readHead(),
         rpc('eth_getTransactionCount',[a,'latest']).then(BigInt),rpc('eth_getTransactionCount',[a,'pending']).then(BigInt)]);
-      if(cost!==q.cost||head+10n>=q.deadline){clearQuote();await getQuote(e,a);setStatus(11);return;}
-      if(latest!==queued){setStatus(12);return;}
+      if(cost!==q.cost||head+10n>=q.deadline){clearQuote();await getQuote(e,a);flowStage(3);setStatus(11);return;}
+      if(latest!==queued){flowStage(4,3);setStatus(12);return;}
       const tx=build(a,q);
       await rpc('eth_estimateGas',[tx]);await active(e,a);
       const send=async()=>{
@@ -285,12 +313,12 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
         if(localStorage.getItem(k))return;
         // Preserve the wallet's nonce selection; never supply/replace a nonce. Persist before asking the wallet.
         const pending={deadline:q.deadline.toString(),nonce:latest.toString()};
-        localStorage.setItem(k,JSON.stringify(pending));clearQuote();setStatus(12);
+        localStorage.setItem(k,JSON.stringify(pending));flowStage(4,1);setStatus(12);
         try{
           const reply=await rpc('eth_sendTransaction',[tx]);
           const txHash=[reply,reply?.result,reply?.hash,reply?.transactionHash].find(hash);
           if(!txHash){if(userRejected(reply))throw reply;throw Error('pending');}
-          localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));
+          localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));flowStage(4,2);
         }catch(err){
           if(userRejected(err)){
             localStorage.removeItem(k);stop();result.replaceChildren();
@@ -303,13 +331,13 @@ function installMint({root,config:c,onStep=()=>{},getProvider=()=>window.ethereu
       if(globalThis.navigator?.locks)await navigator.locks.request(k,send);else await send();
       if(e===epoch)await refresh(e,a);
     }catch(err){
-      if(userRejected(err)){status.textContent=resume[0];clearQuote();button.textContent=account?t[3]:t[2];}
+      if(userRejected(err)){flowStage(0);status.textContent=resume[0];clearQuote();button.textContent=account?t[3]:t[2];}
       else if(err?.message==='verify'){setStatus(10);resetAfterFailure();}
-      else if(account&&localStorage.getItem(key(account))){const saved=JSON.parse(localStorage.getItem(key(account)));status.textContent=hash(saved?.tx)?t[12]:resume[2];button.textContent=t[5];waitForReceipt(epoch,account);}
-      else {setStatus(23);clearQuote();button.textContent=account?t[3]:t[2];}
+      else if(account&&localStorage.getItem(key(account))){const saved=JSON.parse(localStorage.getItem(key(account)));flowStage(4,hash(saved?.tx)?2:3);status.textContent=hash(saved?.tx)?t[12]:resume[2];button.textContent=t[5];waitForReceipt(epoch,account);}
+      else {flowStage(0);setStatus(23);clearQuote();button.textContent=account?t[3]:t[2];}
     }finally{button.disabled=false;busy=false;}
   });
-  function resetAfterFailure(){account='';clearQuote();onStep(1);button.textContent=t[2];}
+  function resetAfterFailure(){account='';clearQuote();onStep(1);flowStage(0);button.textContent=t[2];}
 }
 
 const config=Object.freeze({"contract": "0x378e9F4FC5385Cb6F944B098f17fEC90E4edAC1C", "renderer": "0xD1Cc2C012B9a6218d603C1f01F9E9BA7F2DEBdDe", "runtimeSha256": "0xa1edcf3f0a54b66ff092dc919c8f7ff844630fc38c86ddf015b4232c1f1f6a74", "rendererSha256": "0x35dee11c22b065d254686d15b24c2556e566e937a7f96074732ae289fdb0cba4", "treasury": "0x265c3EC01af6798292Baa63128360ba29AF6a953", "feed": "0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE", "maxOracleAge": 120, "enabled": true});
