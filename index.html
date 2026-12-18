@@ -367,7 +367,7 @@ $('#current').setAttribute('aria-expanded',String(open))
 }
 $('#current').onclick=()=>toggle($('aside').hidden)
 $('article').addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains('tutorial-item'))return;const player=d.querySelector('.tutorial-player');if(!d.open){player.replaceChildren();return}d.parentElement.querySelectorAll('details[open]').forEach(other=>{if(other!==d)other.open=false});const frame=document.createElement('iframe');frame.title=player.dataset.title;frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.src='https://www.youtube-nocookie.com/embed/'+d.dataset.video;player.replaceChildren(frame)},true);
-$('article').addEventListener('click',e=>{const b=e.target.closest('[aria-controls="game-resources"]');if(b&&b.getAttribute('aria-expanded')==='false')$('game-resources')?.querySelectorAll('details[open]').forEach(d=>{d.open=false;d.querySelector('.tutorial-player').replaceChildren()})});
+$('article').addEventListener('click',e=>{const b=e.target.closest('[aria-controls="game-resources"]');if(b&&b.getAttribute('aria-expanded')==='false')$('#game-resources')?.querySelectorAll('details[open]').forEach(d=>{d.open=false;d.querySelector('.tutorial-player').replaceChildren()})});
 document.addEventListener('click',e=>{if(!e.target.closest('.picker'))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('aside').hidden){toggle(false);$('#current').focus()}})
 {const preferred=languages.indexOf(new URLSearchParams(location.search).get('lang'));render(preferred<0?0:preferred)}
