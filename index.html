@@ -160,7 +160,7 @@ section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e
 .footer-action-bar .secondary-action{border:1px solid #7c6194;background:#2a2035;color:#ffe3a5;cursor:pointer}
 .footer-action-bar .secondary-action:hover{background:#372648}
 .footer-resources{text-align:center;color:#ffe3a5;margin:10px 0 0;font-weight:650}
-.footer-resources[hidden]{display:none}.tutorial-grid{display:grid;gap:8px;text-align:left}.tutorial-item{min-width:0;border:1px solid #604a74;border-radius:12px;background:#292036;overflow:hidden}.tutorial-item summary{padding:12px 14px;cursor:pointer;font-weight:750}.tutorial-item summary:focus-visible{outline:2px solid #f3d17e;outline-offset:-3px}.tutorial-body{padding:0 10px 10px}.tutorial-platforms{display:flex;flex-wrap:wrap;gap:6px}.tutorial-platforms .tutorial-platform{flex:1 1 122px;min-width:0;min-height:44px;font-size:.84rem;padding:8px;text-align:center}.tutorial-platforms .tutorial-platform{display:flex;align-items:center;justify-content:center;gap:6px}.tutorial-platform-logo{display:block;width:16px;height:16px;flex:0 0 16px;object-fit:contain}.tutorial-platform[aria-pressed=true]{border-color:#f3cf78;color:#ffe8b4}.tutorial-player:not(:empty){margin-top:8px}.tutorial-fallback[hidden]{display:none}.tutorial-player iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#15101d}.tutorial-body a{display:inline-block;margin-top:8px;color:#ffe3a5}.tutorial-body small{color:#d0bedf}
+.footer-resources[hidden]{display:none}.tutorial-grid{display:grid;gap:8px;text-align:left}.tutorial-item{min-width:0;border:1px solid #604a74;border-radius:12px;background:#292036;overflow:hidden}.tutorial-item summary{padding:12px 14px;cursor:pointer;font-weight:750}.tutorial-ordinal{display:inline-block;margin:0 .55em 0 .1em;font-size:.8em;color:#f3d17e;font-variant-numeric:tabular-nums}.tutorial-item summary:focus-visible{outline:2px solid #f3d17e;outline-offset:-3px}.tutorial-body{padding:0 10px 10px}.tutorial-platforms{display:flex;flex-wrap:wrap;gap:6px}.tutorial-platforms .tutorial-platform{flex:1 1 122px;min-width:0;min-height:44px;font-size:.84rem;padding:8px;text-align:center}.tutorial-platforms .tutorial-platform{display:flex;align-items:center;justify-content:center;gap:6px}.tutorial-platform-logo{display:block;width:16px;height:16px;flex:0 0 16px;object-fit:contain}.tutorial-platform[aria-pressed=true]{border-color:#f3cf78;color:#ffe8b4}.tutorial-player:not(:empty){margin-top:8px}.tutorial-fallback[hidden]{display:none}.tutorial-player iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#15101d}.tutorial-body a{display:inline-block;margin-top:8px;color:#ffe3a5}.tutorial-body small{color:#d0bedf}
 /* Keep the approved artwork; defer below-fold atlases until they are needed. */
 .stage{background-image:url(hero-fast.webp);background-size:100% 100%;background-position:center}
 :root.deck-loaded{--deck:url(deck.jpg)}
@@ -351,10 +351,7 @@ const joinSection='<section class="join-card" id="join"><h2>'+joinTitle+'</h2><d
 const footerGame=['前往遊戲官網','Visit the game website','ゲーム公式サイトへ','게임 공식 사이트로','Đến trang chủ trò chơi'][l]
 const footerMore=['遊戲操作教程','Game tutorials','ゲーム操作ガイド','게임 플레이 가이드','Hướng dẫn chơi'][l];
 const videoTitles=[["對戰教程","邀請好友對戰教程","去 YouTube 觀看","打開原視頻","中文視頻"],["Battle tutorial","How to invite a friend to battle","Watch on YouTube","Open original video","Chinese audio"],["対戦チュートリアル","フレンドを対戦に招待する方法","YouTube で見る","元の動画を開く","中国語音声"],["대전 튜토리얼","친구를 대전에 초대하는 방법","YouTube에서 보기","원본 영상 열기","중국어 음성"],["Hướng dẫn đối chiến","Cách mời bạn bè đối chiến","Xem trên YouTube","Mở video gốc","Âm thanh tiếng Trung"]][l];
-const tutorials=[['tgnA8s8VRtE','https://youtu.be/tgnA8s8VRtE?si=ljZKsBc0NP8TX6TM'],['G6LKys4A7HI','https://youtu.be/G6LKys4A7HI?si=2VF0Yogj4IREG3f1']];
-const tutorialLogo="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAn0lEQVR42sWTwQ3DIAxFH6gDsEEYwSOwQjbIiNkgHSEjkA3Y4PfQJGpVgdpw6JcsQGAj289OEj3ydOp27pwLgO2nVHl/39cVqQAgCcEk0I82SQKBXXA+zDwQO0pg/iXvT+UMKbUCxHYXhgGWBeYZYuxoYwgXOdg2GMdnGjlXOVjrJTIopfVF9kCuXredD6D6QHLnML2jbED4BmX392l8ADl8hRUrwAcKAAAAAElFTkSuQmCC";
-const tutorialPane=map(tutorials,([id,url],i)=>'<details class="tutorial-item"><summary>'+videoTitles[i]+'</summary><div class="tutorial-body"><div class="tutorial-platforms"><button type="button" class="secondary-action tutorial-platform" aria-pressed="false" data-video="'+id+'" data-url="'+url+'"><img class="tutorial-platform-logo" src="'+tutorialLogo+'" width="16" height="16" alt=""> <span>'+videoTitles[2]+'</span></button></div><div class="tutorial-player" data-title="'+videoTitles[i]+'"></div><div class="tutorial-fallback" hidden><a target="_blank" rel="noopener noreferrer">'+videoTitles[3]+' ↗</a> <small>· '+videoTitles[4]+'</small></div></div></details>');
-const footerActions='<div class="footer-actions"><div class="footer-action-bar"><a class="primary-action" href="https://xnome.xyz/">'+xnomeMark+footerGame+'</a><button class="secondary-action details-toggle" type="button" aria-expanded="false" aria-controls="game-resources">'+footerMore+'</button></div><div class="footer-resources tutorial-grid" id="game-resources" hidden>'+tutorialPane+'</div></div>'
+const tutorials=[["tgnA8s8VRtE","https://youtu.be/tgnA8s8VRtE?si=ljZKsBc0NP8TX6TM"],["G6LKys4A7HI","https://youtu.be/G6LKys4A7HI?si=2VF0Yogj4IREG3f1"],["5vaUr7AyMLQ","https://youtu.be/5vaUr7AyMLQ"],["8-5aeo61I3M","https://youtu.be/8-5aeo61I3M"],["V5zVBB9ErSY","https://youtu.be/V5zVBB9ErSY"],["zYvnbkOyV40","https://youtu.be/zYvnbkOyV40"]];const chapterNames=[["對戰教程","邀請好友對戰","充值教程","抽卡與賣卡","卡牌合成","拍賣教程"],["Battle tutorial","Battle with a friend","Top up","Draw and sell cards","Synthesize cards","Auctions"],["対戦チュートリアル","フレンド対戦","チャージ方法","カードを引く・売る","カード合成","オークション"],["대전 튜토리얼","친구와 대전","충전 방법","카드 뽑기·판매","카드 합성","경매"],["Hướng dẫn đối chiến","Đối chiến với bạn bè","Nạp tiền","Rút và bán thẻ","Ghép thẻ","Đấu giá"]][l];const tutorialPane=map(tutorials,([id,url],i)=>'<details class="tutorial-item" data-video="'+id+'"><summary><span class="tutorial-ordinal" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+chapterNames[i]+'</summary><div class="tutorial-body"><div class="tutorial-player" data-title="'+chapterNames[i]+'"></div><div class="tutorial-fallback"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+videoTitles[2]+' ↗</a></div></div></details>');const footerActions='<div class="footer-actions"><div class="footer-action-bar"><a class="primary-action" href="https://xnome.xyz/">'+xnomeMark+footerGame+'</a><button class="secondary-action details-toggle" type="button" aria-expanded="false" aria-controls="game-resources">'+footerMore+'</button></div><div class="footer-resources tutorial-grid" id="game-resources" hidden>'+tutorialPane+'</div></div>'
 const grid=map(cards.slice(0,6),(name,i)=>'<button onclick="zoom(this)"><i class="card" style="background-position:'+([201,570,940,1310,1678][i%5]/1879*100)+'% '+((i<5?181.5:524)/605*100)+'%"></i><span>'+String(i+1).padStart(2,'0')+' · '+name+'</span></button>')
 $('article').innerHTML='<div class="masthead"><h1>'+t[0]+'</h1><div class="brand">TAPEDOG · XNOME CLUB</div><div class="pair"><div><div class="plaque">'+t[1]+'</div></div><div class="stage" role="img" aria-label="'+t[5]+'"></div></div><div class="pair"><div class="tag">'+t[2]+' · '+t[3]+' · '+t[4]+'</div><div class="caption">'+t[5]+'<small>'+t[6]+' · LIMITED EDITION 001/500</small></div></div><a class="primary-action" href="#roles">'+['查看參與身份','Explore roles','参加区分を見る','참여 유형 보기','Xem vai trò'][l]+'</a></div>'+
 section(1,7,'<div class="trio feature-tags">'+map([t[2],hits,t[8]],(label,i)=>'<div class="tag">'+chip(i)+label+'</div>')+'</div><p>'+t[9]+'</p>')+
@@ -382,31 +379,18 @@ $('aside').hidden=!open
 $('#current').setAttribute('aria-expanded',String(open))
 }
 $('#current').onclick=()=>toggle($('aside').hidden)
-function clearTutorial(d){
- d.querySelector('.tutorial-player').replaceChildren();
- d.querySelector('.tutorial-fallback').hidden=true;
- d.querySelectorAll('.tutorial-platform').forEach(b=>b.setAttribute('aria-pressed','false'));
-}
+function clearTutorial(d){d.querySelector('.tutorial-player').replaceChildren();}
 $('article').addEventListener('toggle',e=>{
  const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains('tutorial-item'))return;
- if(!d.open){clearTutorial(d);return}
- d.parentElement.querySelectorAll('details[open]').forEach(other=>{if(other!==d){other.open=false;clearTutorial(other)}});
+ if(!d.open){clearTutorial(d);return;}
+ d.parentElement.querySelectorAll('details[open]').forEach(other=>{if(other!==d){other.open=false;clearTutorial(other);}});
+ const player=d.querySelector('.tutorial-player');if(player.firstChild)return;
+ const frame=document.createElement('iframe');frame.title=player.dataset.title;
+ frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.dataset.video)+'?autoplay=1&playsinline=1';
+ player.replaceChildren(frame);
 },true);
 $('article').addEventListener('click',e=>{
- const b=e.target.closest('.tutorial-platform');
- if(b){
-  const d=b.closest('.tutorial-item');
-  if(b.getAttribute('aria-pressed')==='true')return;
-  clearTutorial(d);b.setAttribute('aria-pressed','true');
-  const player=d.querySelector('.tutorial-player'),frame=document.createElement('iframe');
-  frame.title=player.dataset.title+' · '+b.textContent;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
-  frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.video);
-  player.replaceChildren(frame);
-  const fallback=d.querySelector('.tutorial-fallback');fallback.querySelector('a').href=b.dataset.url;fallback.hidden=false;
-  return;
- }
  const outer=e.target.closest('[aria-controls="game-resources"]');
  if(outer&&outer.getAttribute('aria-expanded')==='false')$('#game-resources')?.querySelectorAll('details[open]').forEach(d=>{d.open=false;clearTutorial(d)});
 });
