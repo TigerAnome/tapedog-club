@@ -33,7 +33,7 @@ dialog{width:min(90vw,380px);text-align:center;background:#2a1e38;color:var(--in
 #mainnet-mint .mint-result-art{width:100%;height:100%;display:block;image-rendering:pixelated}
 #mainnet-mint .mint-result-card{border:1px solid #a68254;place-items:center}
 #mainnet-mint .reveal-back{margin:0;padding:8px;color:var(--gold);font-size:.85rem;font-weight:800}
-#mainnet-mint .reveal-wait{animation:td-card-wait 1.65s ease-in-out both}
+#mainnet-mint .reveal-wait{animation:td-card-wait 1.65s ease-in-out infinite}
 #mainnet-mint .reveal-open{animation:td-card-open .32s ease-out both}
 #mainnet-mint .reveal-retry{display:block;margin:8px auto 0}
 #mainnet-mint .reveal-retry[hidden]{display:none}
@@ -162,6 +162,10 @@ ja:['カードを開封中…','再試行','カード画像を読み込めませ
 ko:['카드를 공개하는 중…','다시 시도','카드 이미지를 불러오지 못했습니다. 이미 발급되었으므로 다시 결제할 필요가 없습니다.'],
 vi:['Đang mở thẻ…','Thử lại','Không tải được hình thẻ. Thẻ đã được đúc, không cần thanh toán lại.']
 };
+const chainWaitCopy={
+zh:'正在上鏈，請稍候…',en:'Confirming on-chain. Please wait…',ja:'オンチェーンで確認中。少々お待ちください…',
+ko:'온체인 확인 중입니다. 잠시 기다려 주세요…',vi:'Đang xác nhận trên chuỗi. Vui lòng chờ…'
+};
 function installMint({root,config:c,getProvider=()=>window.ethereum}) {
   const lang=document.documentElement.lang;
   const locale=lang==='zh-Hant'?'zh':lang;
@@ -249,14 +253,26 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
       }finally{clearTimeout(timer);}
     }
   };
+  const closedCard=()=>el('p','TAPEDOG','reveal-back');
+  let stagedCard,stagedTx;
+  const showChainWait=tx=>{
+    if(!hash(tx))return;
+    flowStage(4,2);
+    status.textContent=chainWaitCopy[locale]??chainWaitCopy.en;
+    if(stagedTx===tx&&stagedCard?.isConnected)return;
+    stagedCard=el('div','','mint-result-card reveal-wait');stagedTx=tx;
+    stagedCard.setAttribute('aria-hidden','true');
+    stagedCard.append(closedCard());
+    result.replaceChildren(stagedCard,link(t[5],explorer+'tx/'+tx));
+  };
   const show=async(id,e,a)=>{
     const suffix=word(id);
     const [owner,locked]=await Promise.all([num(S.owner+suffix),num(S.locked+suffix)]);
     if(owner!==BigInt(a)||locked!==1n)throw Error('wallet');
     await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();flowStage(6);button.hidden=true;setStatus(14);
     const idLabel='EU-'+id.toString().padStart(6,'0');
-    const card=el('div','','mint-result-card');
-    const back=()=>el('p','TAPEDOG','reveal-back');
+    const card=stagedCard?.isConnected?stagedCard:el('div','','mint-result-card');
+    stagedCard=null;stagedTx=null;card.removeAttribute('aria-hidden');
     const retry=el('button',reveal[1],'subtle reveal-retry');retry.type='button';retry.hidden=true;
     const cardStatus=el('p','','disclaimer');cardStatus.setAttribute('role','status');
     const actualId=el('p',idLabel);actualId.style.textAlign='center';
@@ -266,15 +282,11 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     let loading=false;
     const openCard=async()=>{
       if(loading||!current())return;
-      loading=true;retry.hidden=true;cardStatus.textContent=reveal[0];card.replaceChildren(back());
-      card.classList.remove('reveal-open','reveal-wait');
+      loading=true;retry.hidden=true;cardStatus.textContent=reveal[0];
+      if(!card.firstChild)card.replaceChildren(closedCard());
+      card.classList.remove('reveal-open');
       try{
         const img=await loadRaster(await artwork(S.uri+suffix,idLabel),idLabel);
-        if(!current())return;
-        if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
-          card.classList.add('reveal-wait');
-          await new Promise(resolve=>setTimeout(resolve,1650));
-        }
         if(!current())return;
         const idOverlay=el('span',idLabel,'mint-result-id');idOverlay.setAttribute('aria-hidden','true');
         card.replaceChildren(img,idOverlay);card.classList.remove('reveal-wait');card.classList.add('reveal-open');
@@ -308,11 +320,12 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     if(hash(pending.tx)){
       const receipt=await pendingRead('eth_getTransactionReceipt',[pending.tx]);
       if(receipt&&equal(receipt.from,a)&&equal(receipt.to,c.contract)&&BigInt(receipt.status)===0n){
-        localStorage.removeItem(key(a));clearQuote();flowStage(0);button.textContent=t[3];setStatus(20);return true;
+        localStorage.removeItem(key(a));stop();result.replaceChildren();clearQuote();flowStage(0);button.textContent=t[3];setStatus(20);return true;
       }
     }
-    button.textContent=t[5];clearQuote();flowStage(4,hash(pending.tx)?2:3);status.textContent=hash(pending.tx)?t[12]:resume[2];
-    result.replaceChildren(...(hash(pending.tx)?[link(t[5],explorer+'tx/'+pending.tx)]:[]));
+    button.textContent=t[5];clearQuote();
+    if(hash(pending.tx))showChainWait(pending.tx);
+    else {flowStage(4,3);status.textContent=resume[2];result.replaceChildren();}
     waitForReceipt(e,a);
     const [now,latest,queued]=await Promise.all([readHead(),...['latest','pending'].map(tag=>pendingRead('eth_getTransactionCount',[a,tag]).then(BigInt))]);
     // After the on-chain expiry an old mint request cannot pay the mint amount. Don't retry while any nonce is queued.
@@ -380,7 +393,7 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
           const reply=await rpc('eth_sendTransaction',[tx]);
           const txHash=[reply,reply?.result,reply?.hash,reply?.transactionHash].find(hash);
           if(!txHash){if(userRejected(reply))throw reply;throw Error('pending');}
-          localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));flowStage(4,2);
+          localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));showChainWait(txHash);
         }catch(err){
           if(userRejected(err)){
             localStorage.removeItem(k);stop();result.replaceChildren();
@@ -395,7 +408,7 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     }catch(err){
       if(userRejected(err)){flowStage(0);status.textContent=resume[0];clearQuote();button.textContent=account?t[3]:t[2];}
       else if(err?.message==='verify'){setStatus(10);resetAfterFailure();}
-      else if(account&&localStorage.getItem(key(account))){const saved=JSON.parse(localStorage.getItem(key(account)));flowStage(4,hash(saved?.tx)?2:3);status.textContent=hash(saved?.tx)?t[12]:resume[2];button.textContent=t[5];waitForReceipt(epoch,account);}
+      else if(account&&localStorage.getItem(key(account))){const saved=JSON.parse(localStorage.getItem(key(account)));if(hash(saved?.tx))showChainWait(saved.tx);else {flowStage(4,3);status.textContent=resume[2];}button.textContent=t[5];waitForReceipt(epoch,account);}
       else {flowStage(0);setStatus(23);clearQuote();button.textContent=account?t[3]:t[2];}
     }finally{button.disabled=false;busy=false;}
   });
