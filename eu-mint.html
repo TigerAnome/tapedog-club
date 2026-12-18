@@ -30,7 +30,16 @@ dialog{width:min(90vw,380px);text-align:center;background:#2a1e38;color:var(--in
 #mainnet-mint [hidden]{display:none}
 #mainnet-mint .mint-result-card{display:grid;width:min(100%,160px);aspect-ratio:1;position:relative;text-align:center;margin:14px auto;overflow:hidden;border-radius:9px;background:#291226;isolation:isolate}
 #mainnet-mint .mint-result-art{position:absolute;inset:0}#mainnet-mint .mint-result-id{margin:0;position:absolute;inset:auto 2.4% 2.3%;height:10.9%;display:grid;place-items:center;background:#291226;color:#fff1d7;font:bold .73rem/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.045em}#mainnet-mint .mint-result-card.no-art .mint-result-id{inset:0;height:auto}
-#mainnet-mint .mint-result-art img{width:100%;height:100%;display:block;image-rendering:pixelated}
+#mainnet-mint .mint-result-art{width:100%;height:100%;display:block;image-rendering:pixelated}
+#mainnet-mint .mint-result-card{border:1px solid #a68254;place-items:center}
+#mainnet-mint .reveal-back{margin:0;padding:8px;color:var(--gold);font-size:.85rem;font-weight:800}
+#mainnet-mint .reveal-wait{animation:td-card-wait 1.65s ease-in-out both}
+#mainnet-mint .reveal-open{animation:td-card-open .32s ease-out both}
+#mainnet-mint .reveal-retry{display:block;margin:8px auto 0}
+#mainnet-mint .reveal-retry[hidden]{display:none}
+@keyframes td-card-wait{0%,100%{transform:rotateY(0)}35%{transform:perspective(500px) rotateY(-11deg) scale(1.025);box-shadow:0 0 21px #f4cd6266}70%{transform:perspective(500px) rotateY(12deg) scale(1.025);box-shadow:0 0 14px #f4cd6244}}
+@keyframes td-card-open{from{transform:perspective(500px) rotateY(55deg) scale(.98);opacity:.55}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#mainnet-mint .reveal-wait,#mainnet-mint .reveal-open{animation:none}}
 #mainnet-mint a:not(.cta){display:block;color:var(--muted);font-size:.8rem;text-align:center;margin:12px}
 #mainnet-mint a.cta{text-decoration:none;text-align:center;display:grid;place-items:center}#mainnet-mint a.game-cta{background:linear-gradient(180deg,#a6ed95,#60c777);color:#102c1c;border:1px solid #a6ed95;font-weight:850}#mainnet-mint a.game-cta:focus-visible{outline:2px solid #d3ffc4;outline-offset:3px}
 
@@ -105,7 +114,7 @@ const bytes=x=>Uint8Array.from(x.match(/.{2}/g)??[],v=>parseInt(v,16));
 const hex=x=>Array.from(x,b=>b.toString(16).padStart(2,'0')).join('');
 const amount=n=>{const s=n.toString().padStart(19,'0');return s.slice(0,-18)+'.'+(s.slice(-18).replace(/0+$/,'')||'0');};
 const decode64=x=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(x),c=>c.charCodeAt(0)));
-function extractImage(raw) {
+function extractImage(raw,idLabel) {
   if(!codeHex(raw)||raw.length<130||raw.length>500_000)throw Error('card');
   const offset=Number(BigInt('0x'+raw.slice(2,66)));
   if(offset!==32)throw Error('card');
@@ -115,9 +124,16 @@ function extractImage(raw) {
   const match=/^data:application\/json;base64,([A-Za-z0-9+/]+=*)$/.exec(uri);
   if(!match)throw Error('card');
   const meta=JSON.parse(decode64(match[1]));
-  if(!/^data:image\/(?:png|svg\+xml|webp);base64,[A-Za-z0-9+/]+=*$/.test(meta.image)||meta.image.length>180_000)
-    throw Error('card');
-  return meta.image;
+  if(meta.name!=='TAPEDOG '+idLabel||typeof meta.image!=='string'||meta.image.length>180_000)throw Error('card');
+  const svg64=/^data:image\/svg\+xml;base64,([A-Za-z0-9+/]+=*)$/.exec(meta.image);
+  if(!svg64)throw Error('card');
+  // The immutable renderer wraps the approved PNG in SVG. Render it as a plain
+  // image with the verified token number; some wallet WebViews omit SVG sub-images.
+  const svg=decode64(svg64[1]);
+  const raster=/<image\b[^<>]*\shref="(data:image\/png;base64,[A-Za-z0-9+/]+=*)"[^<>]*\/>/.exec(svg);
+  const label=/<text\b[^<>]*>(EU-\d+)<\/text>/.exec(svg);
+  if(!raster||label?.[1]!==idLabel||!raster[1].startsWith('data:image/png;base64,iVBORw0KGgo'))throw Error('card');
+  return raster[1];
 }
 function configReady(c) {
   return c.enabled===true&&address(c.contract)&&address(c.renderer)&&hash(c.runtimeSha256)&&
@@ -139,10 +155,17 @@ ja:['発行の進捗','ウォレットを確認','BNB残高を確認','支払い
 ko:['발급 진행 상황','지갑 확인','BNB 잔액 확인','결제 준비','결제 진행','온체인 확인 · 발급 완료','지갑에서 사용자 확인 대기 중','거래 전송 완료 · 온체인 확인 대기','거래 해시 확인 중'],
 vi:['Tiến trình đúc','Kiểm tra ví','Kiểm tra số dư BNB','Chuẩn bị thanh toán','Đang thanh toán','Đã xác nhận trên chuỗi · Đúc xong','Đang chờ bạn xác nhận trong ví','Đã gửi giao dịch · Đang chờ xác nhận','Chưa có mã giao dịch · Đang kiểm tra']
 };
+const revealCopy={
+zh:['正在開卡…','再試一次','卡面未能載入。身分已鑄造，不需要再次付款。'],
+en:['Revealing your card…','Try again','Artwork did not load. The identity is already minted; no further payment is needed.'],
+ja:['カードを開封中…','再試行','カード画像を読み込めませんでした。IDは発行済みで、再度の支払いは不要です。'],
+ko:['카드를 공개하는 중…','다시 시도','카드 이미지를 불러오지 못했습니다. 이미 발급되었으므로 다시 결제할 필요가 없습니다.'],
+vi:['Đang mở thẻ…','Thử lại','Không tải được hình thẻ. Thẻ đã được đúc, không cần thanh toán lại.']
+};
 function installMint({root,config:c,getProvider=()=>window.ethereum}) {
   const lang=document.documentElement.lang;
   const locale=lang==='zh-Hant'?'zh':lang;
-  const t=copy[locale]??copy.en, resume=resumeCopy[locale]??resumeCopy.en;
+  const t=copy[locale]??copy.en, resume=resumeCopy[locale]??resumeCopy.en, reveal=revealCopy[locale]??revealCopy.en;
   const el=(tag,value,cls)=>Object.assign(document.createElement(tag),{textContent:value,...(cls?{className:cls}:{})});
   const f=flowCopy[locale]??flowCopy.en;
   const flow=el('ol','','mint-flow');flow.setAttribute('aria-label',f[0]);
@@ -207,22 +230,61 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
   const build=(a,q)=>({from:a,to:c.contract,chainId:chain,data:S.mint+word(q.deadline),value:'0x'+q.cost.toString(16)});
   const link=(text,href,cls)=>Object.assign(el('a',text,cls),{href,rel:'noopener'});
   const readHead=async()=>BigInt((await pendingRead('eth_getBlockByNumber',['latest',false])).timestamp);
+  const loadRaster=(src,label)=>new Promise((resolve,reject)=>{
+    const img=el('img','','mint-result-art');img.alt='TAPEDOG '+label;img.width=128;img.height=128;
+    const timer=setTimeout(()=>reject(Error('art timeout')),5500);
+    img.onload=()=>{clearTimeout(timer);img.naturalWidth===128&&img.naturalHeight===128?resolve(img):reject(Error('size'));};
+    img.onerror=()=>{clearTimeout(timer);reject(Error('image'));};
+    img.src=src;
+  });
+  const artwork=async(data,label)=>{
+    try{return extractImage(await pendingRead('eth_call',[{to:c.contract,data},'latest']),label);}
+    catch{
+      const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),6500);
+      try{
+        const r=await fetch(rpcURL,{method:'POST',headers:{'Content-Type':'application/json'},signal:abort.signal,
+          body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:c.contract,data},'latest']})});
+        if(!r.ok)throw Error('rpc');
+        return extractImage((await r.json()).result,label);
+      }finally{clearTimeout(timer);}
+    }
+  };
   const show=async(id,e,a)=>{
     const suffix=word(id);
     const [owner,locked]=await Promise.all([num(S.owner+suffix),num(S.locked+suffix)]);
     if(owner!==BigInt(a)||locked!==1n)throw Error('wallet');
-    let image;try{image=extractImage(await read(S.uri+suffix));}catch{}
-    await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();flowStage(6);button.hidden=true;setStatus(image?14:15);
+    await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();flowStage(6);button.hidden=true;setStatus(14);
     const idLabel='EU-'+id.toString().padStart(6,'0');
     const card=el('div','','mint-result-card');
-    if(image){
-      const img=Object.assign(el('img',''),{src:image,alt:'TAPEDOG '+idLabel,width:144,height:144});
-      img.style.cssText='display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:auto';
-      img.addEventListener('error',()=>{card.remove();setStatus(15);},{once:true});card.append(img);
-    }
+    const back=()=>el('p','TAPEDOG','reveal-back');
+    const retry=el('button',reveal[1],'subtle reveal-retry');retry.type='button';retry.hidden=true;
+    const cardStatus=el('p','','disclaimer');cardStatus.setAttribute('role','status');
     const actualId=el('p',idLabel);actualId.style.textAlign='center';
-    result.replaceChildren(...(image?[card]:[]),actualId,link(t[16],explorer+'token/'+c.contract+'?a='+id.toString()),
+    result.replaceChildren(card,cardStatus,retry,actualId,link(t[16],explorer+'token/'+c.contract+'?a='+id.toString()),
       link(t[17],'https://xnome.xyz/','cta game-cta'));
+    const current=()=>epoch===e&&equal(account,a)&&card.isConnected;
+    let loading=false;
+    const openCard=async()=>{
+      if(loading||!current())return;
+      loading=true;retry.hidden=true;cardStatus.textContent=reveal[0];card.replaceChildren(back());
+      card.classList.remove('reveal-open','reveal-wait');
+      try{
+        const img=await loadRaster(await artwork(S.uri+suffix,idLabel),idLabel);
+        if(!current())return;
+        if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+          card.classList.add('reveal-wait');
+          await new Promise(resolve=>setTimeout(resolve,1650));
+        }
+        if(!current())return;
+        const idOverlay=el('span',idLabel,'mint-result-id');idOverlay.setAttribute('aria-hidden','true');
+        card.replaceChildren(img,idOverlay);card.classList.remove('reveal-wait');card.classList.add('reveal-open');
+        cardStatus.textContent='';
+      }catch{
+        if(current()){card.classList.remove('reveal-wait');retry.hidden=false;cardStatus.textContent=reveal[2];}
+      }finally{loading=false;}
+    };
+    retry.addEventListener('click',openCard);
+    void openCard();
   };
   const waitForReceipt=(e,a)=>{
     stop();
