@@ -342,6 +342,12 @@ section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e
   #layout #roles .role-actions .role-calc, #layout #roles .role-actions .role-mint { padding-inline: 4px; }
   #layout #roles .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  #mintDialog { width: min(420px,calc(100vw - 64px)); max-width: none; padding: 30px 32px; border-radius: 18px; }
+  #mintDialogTitle { margin: 0 auto 20px; padding: 0; border: 0; background: none; max-width: 100%; font-size: 1.52rem; line-height: 1.3; }
+  #mintDialogClose { min-width: 116px; min-height: 44px; padding: 8px 18px; font-size: .95rem; }
+}
 </style>
 <body><!-- Calculator icon: https://lucide.dev/icons/calculator
 ISC License
