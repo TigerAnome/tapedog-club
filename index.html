@@ -207,7 +207,13 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 --><div id="siteSplash" role="status" hidden><div><span class="splash-track" aria-hidden="true"><span class="splash-runner"><span class="splash-shiba"></span><span class="splash-thought" id="siteSplashThought" hidden></span></span></span><p id="siteSplashTag">In the AI era, make gaming your new job.</p></div></div><noscript><style>#siteSplash{display:none!important}</style></noscript><script>
-(()=>{const splash=document.getElementById('siteSplash'),label=document.getElementById('siteSplashTag'),lang=new URLSearchParams(location.search).get('lang'),text={zh:'AI 時代，讓打遊戲成為你的新工作',en:'In the AI era, make gaming your new job.',ja:'AI時代、ゲームをあなたの新しい仕事に。',ko:'AI 시대, 게임을 당신의 새로운 일로.',vi:'Kỷ nguyên AI, hãy biến việc chơi game thành công việc mới của bạn.'};if(new URLSearchParams(location.search).get('skipIntro')==='1')return;if(Object.hasOwn(text,lang))label.textContent=text[lang];splash.hidden=false;document.documentElement.classList.add('splash-open');
+function tapedogLanguage(requested){
+  const supported=['zh','en','ja','ko','vi'];
+  if(supported.includes(requested))return requested;
+  try{const saved=localStorage.getItem('tapedog-language-v1');if(supported.includes(saved))return saved;}catch{}
+  return 'en';
+}
+(()=>{const splash=document.getElementById('siteSplash'),label=document.getElementById('siteSplashTag'),lang=tapedogLanguage(new URLSearchParams(location.search).get('lang')),text={zh:'AI 時代，讓打遊戲成為你的新工作',en:'In the AI era, make gaming your new job.',ja:'AI時代、ゲームをあなたの新しい仕事に。',ko:'AI 시대, 게임을 당신의 새로운 일로.',vi:'Kỷ nguyên AI, hãy biến việc chơi game thành công việc mới của bạn.'};if(new URLSearchParams(location.search).get('skipIntro')==='1')return;if(Object.hasOwn(text,lang))label.textContent=text[lang];splash.hidden=false;document.documentElement.classList.add('splash-open');
 const thought=document.getElementById('siteSplashThought');
 const thoughts={zh:['找工作','找工作','要吃飯','要養娃','交社保'],en:['Find work','Find work','Need food','Feed the kids','Pay insurance'],ja:['仕事探し','仕事探し','ご飯を食べる','子育て','社会保険'],ko:['일자리 찾기','일자리 찾기','밥 먹기','아이 키우기','사회보험'],vi:['Tìm việc','Tìm việc','Cần ăn','Nuôi con','Đóng bảo hiểm']};
 const lines=thoughts[lang]||thoughts.en;let prior='';
@@ -326,7 +332,7 @@ function watchArtwork(){
  for(const [selector,flag] of targets){const target=document.querySelector(selector);if(target&&!doc.classList.contains(flag)){target.dataset.artFlag=flag;artObserver.observe(target)}}
 }
 function render(l,chosen=false){
- if(chosen){const url=new URL(location.href);url.searchParams.set('lang',languages[l]);history.replaceState(history.state,'',url);}
+ if(chosen){try{localStorage.setItem('tapedog-language-v1',languages[l]);}catch{}const url=new URL(location.href);url.searchParams.set('lang',languages[l]);history.replaceState(history.state,'',url);}
 const mintCopy=[['點擊鑄造','即將開啓','關閉'],['Mint','Coming Soon','Close'],['ミントする','まもなく開始','閉じる'],['민팅하기','곧 시작됩니다','닫기'],['Tạo danh tính','Sắp mở','Đóng']][l];
 $('#mintDialogTitle').textContent=mintCopy[1];$('#mintDialogTitle').dataset.mintTitle=mintCopy[1];$('#mintDialogClose').textContent=mintCopy[2];
 const nftCopy=[['查看全部 NFT','即將上線'],['View all NFTs','Coming Soon'],['すべてのNFTを見る','近日公開'],['전체 NFT 보기','곧 공개됩니다'],['Xem tất cả NFT','Sắp ra mắt']][l];
@@ -460,5 +466,5 @@ $('article').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.picker'))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('aside').hidden){toggle(false);$('#current').focus()}})
-{const preferred=languages.indexOf(new URLSearchParams(location.search).get('lang'));render(preferred<0?languages.indexOf('en'):preferred)}
+{const preferred=languages.indexOf(tapedogLanguage(new URLSearchParams(location.search).get('lang')));render(preferred)}
 </script></body></html>
