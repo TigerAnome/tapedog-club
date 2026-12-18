@@ -7,9 +7,158 @@ section{margin:6.2% auto 0;border:3px double #b99c61;border-radius:12px;backgrou
 aside svg{display:block;width:100%;height:100%} .stage{background-position:94% 12.5%} @container layout (max-width:620px){.pair>.tag{max-width:53%}.caption{overflow-wrap:anywhere}.allocation{grid-template-columns:repeat(5,minmax(0,1fr))}.allocation strong{overflow-wrap:anywhere}}.stage{mask-image:radial-gradient(ellipse 68% 67%,black 60%,transparent 100%)}.plaque{font-size:3.2cqw}body{overflow-wrap:break-word}
 @container layout (max-width:700px){
 main{padding:0 1.5% 26px}article{border-top:none;padding-top:10px}.crown{width:84%}h1{font-size:8.2cqw}.brand{font-size:4.85cqw;margin:2% auto 4%}article>.pair{display:flex;flex-direction:column;gap:9px}article>.pair>div:first-child{width:96%;max-width:none}.plaque{font-size:clamp(17px,5cqw,24px);padding:3% 4%;line-height:1.45}.stage{width:min(87%,365px)}.caption{width:100%;font-size:17px}.caption small{font-size:12px;font-weight:500}.pair>.tag{order:2;font-size:14px;line-height:1.7;margin-top:6px}.trio{flex-wrap:wrap}.tag{font-size:13px}.mode{padding:12px;font-size:16px}.mode small{font-size:15px;line-height:1.7}section{font-size:16px;line-height:1.65;margin-top:36px;padding-bottom:16px}section p{text-align:left;font-weight:500}h2{font-size:16px;line-height:1.5;text-wrap:balance}h3{font-size:16px}.wide td{font-size:15px;line-height:1.6}.wide td:first-child{color:#73430b;font-weight:800;font-size:17px}.wide td small{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 5%}.grid button:last-child{grid-column:auto}.grid button{font-size:14px}.grid .card{max-width:190px;margin:auto}.coin{display:none}.allocation{display:block;width:100%;font-size:14px}.allocation div{display:grid;grid-template-columns:23% 44% 33%;align-items:center;border-bottom:1px solid #d7bd89;padding:5px 0}.allocation b{margin:0;border-radius:5px}.allocation strong{text-align:right}.allocation div:last-child{border:0}
-section:nth-last-of-type(2) table,section:nth-last-of-type(2) tbody{display:block}section:nth-last-of-type(2) thead{display:none}section:nth-last-of-type(2) tr{display:grid;grid-template-columns:1fr auto;padding:10px;border-bottom:1px solid #d5b475}section:nth-last-of-type(2) td{border:0;text-align:left;font-size:16px;padding:0;font-weight:750}section:nth-last-of-type(2) td:nth-child(2){color:#8c4c05}section:nth-last-of-type(2) td:last-child{grid-column:1/-1;font-weight:400;font-size:15px;margin-top:4px}dialog{max-height:90dvh}nav{padding-block:12px}aside{gap:clamp(7px,2.6cqw,14px)}aside button{width:clamp(29px,8.6cqw,38px)}}
+dialog{max-height:90dvh}nav{padding-block:12px}aside{gap:clamp(7px,2.6cqw,14px)}aside button{width:clamp(29px,8.6cqw,38px)}}
 @container layout (min-width:621px) and (max-width:700px){.wide{font-size:13px}.wide td,.wide td:first-child{font-size:13px}}
-#layout{container:layout / inline-size;max-width:100%}dialog{margin:auto 0;left:calc(var(--usable,100vw) / 2);transform:translateX(-50%);width:min(80vw,calc(var(--usable,100vw)*.84),360px,48vh)}@container layout (max-width:620px){.trio .tag{font-size:12px}.plaque{font-size:clamp(16px,4.75cqw,21px)}}.picker{position:relative;display:flex;align-items:center}#current{width:36px;height:36px;display:block;border-radius:50%;background:white;box-shadow:0 0 0 2px #f0c26d;overflow:hidden}#current svg{display:block;width:100%}.picker aside[hidden]{display:none}.picker aside{position:absolute;right:0;top:calc(100% + 12px);padding:15px;gap:13px;border-radius:24px;background:linear-gradient(#573711,#2e1907);border:1px solid #dfb462;box-shadow:0 5px 14px #45250855}.picker aside button{width:clamp(32px,9cqw,39px);flex-shrink:0}.picker button:focus-visible{outline:3px solid #fff;outline-offset:3px}</style>
+#layout{container:layout / inline-size;max-width:100%}dialog{margin:auto 0;left:calc(var(--usable,100vw) / 2);transform:translateX(-50%);width:min(80vw,calc(var(--usable,100vw)*.84),360px,48vh)}@container layout (max-width:620px){.trio .tag{font-size:12px}.plaque{font-size:clamp(16px,4.75cqw,21px)}}.picker{position:relative;display:flex;align-items:center}#current{width:36px;height:36px;display:block;border-radius:50%;background:white;box-shadow:0 0 0 2px #f0c26d;overflow:hidden}#current svg{display:block;width:100%}.picker aside[hidden]{display:none}.picker aside{position:absolute;right:0;top:calc(100% + 12px);padding:15px;gap:13px;border-radius:24px;background:linear-gradient(#573711,#2e1907);border:1px solid #dfb462;box-shadow:0 5px 14px #45250855}.picker aside button{width:clamp(32px,9cqw,39px);flex-shrink:0}.picker button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+:root {color-scheme:dark;--art:url(club-art.png);--ink:#f5edf9;--muted:#d0bedf;--line:#493857;--amber:#fbd771}
+body,main {background:#171320;color:var(--ink)}
+header{background:#1d1627;border-bottom:1px solid var(--line);box-shadow:none}
+nav{max-width:1100px;color:#ffe3a2;min-height:64px}
+nav a{letter-spacing:.12em}
+main{max-width:1100px;padding:clamp(12px,3%,30px);box-shadow:none}
+article{border:0;padding:0}
+.masthead{position:relative;isolation:isolate;overflow:hidden;background:#231830;border:1px solid #584367;border-radius:24px;padding:clamp(16px,4%,44px);margin-bottom:28px}
+.masthead::before{content:"";position:absolute;inset:0 0 auto;height:100%;z-index:-1;background:var(--art) top center / 100% 200% no-repeat;opacity:.85}
+h1,.brand{filter:none;-webkit-text-stroke:0;background:none;color:var(--ink)}
+h1{font-size:clamp(29px,6.3cqw,63px)}
+.brand{font-size:clamp(13px,2cqw,22px);margin:.65em 0 1.3em;color:var(--amber)}
+.masthead .pair{gap:12px}
+.masthead .pair+.pair{margin-top:10px}
+.stage,.coin{mix-blend-mode:normal}
+.plaque,.tag,h2{background:#2d203b;border:1px solid #644b78;color:#fff5e1;box-shadow:none;text-shadow:none}
+.plaque{font-size:clamp(16px,3cqw,29px);padding:12px 10px;border-radius:15px}
+.plaque::before,.plaque::after{display:none}
+.caption{color:#f2deae}
+.primary-action{position:relative;isolation:isolate;display:inline-grid;place-items:center;min-width:178px;min-height:52px;padding:0 20px;background:#f8c44e;color:#25142a;border-radius:40px;margin:24px auto 4px;overflow:hidden}
+.primary-action::before{content:"";position:absolute;inset:-3%;z-index:-1;background:var(--art) 97.5% 76.2% / 460% 838% no-repeat}
+.primary-action:hover{filter:brightness(1.12)}
+#roles{scroll-margin-top:80px}
+section{background:#21182c;border:1px solid var(--line);box-shadow:none;color:var(--ink);border-radius:18px;padding:0 clamp(12px,2.5%,25px) 20px;margin:34px 0}
+h2{margin-left:0;padding:6px 14px;border-radius:12px!important;color:#f7dfaa}
+h2 b{background:#30213d;color:var(--amber);border:0;margin-right:.55em}
+.mode,.role-card{background:#2a2035;border:1px solid #51405d;box-shadow:none;border-radius:15px}
+.mode small,.role-card small,section>small,footer{color:var(--muted)}
+td,th{border-color:#51405d}th,tr:nth-child(even){background:#2d213a}td{color:var(--ink)}
+.wide td:before,.wide td:first-child{color:var(--muted)}
+.wide tr,.allocation div{border-color:#51405d}
+.role-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 26px}
+.role-card{padding:14px}.role-top{display:flex;align-items:center;gap:12px}.role-top h3,.role-card p{text-align:left;margin:.15em 0 .35em}
+.role-top h3{font-size:17px}.role-card .role-cost{font-size:23px;font-weight:800;color:var(--amber)}
+.role-card .role-action{font-weight:700}.role-card small{display:block;margin-top:6px}
+.medal{display:block;flex:0 0 55px;aspect-ratio:1;border-radius:50%;background-image:var(--art);background-repeat:no-repeat;background-size:540% 360%;background-position-y:83.4%}
+.medal-0{background-position-x:4%}.medal-1{background-position-x:34.7%}.medal-2{background-position-x:65.5%}
+.grid button:focus-visible,.primary-action:focus-visible,button:focus-visible{outline:2px solid #ffe199;outline-offset:4px}
+.picker aside{background:#22182e;border-color:#63497d}
+dialog{background:#23192f;color:#fff0c4}
+@media(max-width:700px){
+ .masthead{padding:18px 12px;border-radius:18px}
+ .masthead .pair{flex-direction:column}
+ .masthead .pair>div:first-child{width:100%}
+ .masthead .pair>.tag{width:auto;max-width:100%}
+ .masthead .stage{width:min(100%,310px)}
+ .masthead .caption{width:100%}
+ .role-cards{grid-template-columns:1fr}
+ .role-card{padding:15px}.role-top h3{font-size:18px}
+ .primary-action{margin-top:16px}section{margin-top:30px}
+}
+
+.feature-tags .tag,.mode-title{display:flex;align-items:center;gap:7px}
+.feature-tags .tag{white-space:nowrap}
+.feature-icon{display:inline-block;flex:0 0 25px;width:25px;aspect-ratio:1;border-radius:50%;background-image:url(mode-art.png);background-repeat:no-repeat;background-size:365.714% 243.81%;background-position:var(--fx) var(--fy,8.44%)}
+.feature-0,.feature-3{--fx:5.82%}.feature-1,.feature-4{--fx:49.28%}.feature-2,.feature-5{--fx:92.92%}
+.feature-3,.feature-4,.feature-5{--fy:87.58%}
+.modes-list{align-items:stretch;gap:10px}.mode{text-align:left}.mode-title{gap:9px}.mode-title strong{min-width:0}
+.mode-info{height:44px;min-width:44px;margin-left:auto;display:grid;place-items:center;flex:none}
+.mode-info span{background:#372648;color:#ffe498;border:1px solid #8b71a4;border-radius:50%;display:grid;place-items:center;width:25px;height:25px;line-height:1;font-weight:850}
+.mode-info[aria-expanded=true] span{background:#f1bf56;color:#23182c;border-color:#ffe2a2}
+.mode-copy,.mode-more,section .token-rule{font-size:.9em;line-height:1.65;font-weight:450;color:#e0cfe9;text-align:left}
+.mode-more{border-top:1px solid #624c75;padding-top:10px;margin-top:10px}
+.mode-more[hidden]{display:none}
+.supply-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;justify-content:center}
+.supply-line strong{color:#ffe5a1;font-weight:850}
+.token-pie{width:min(55vw,188px);aspect-ratio:1;border-radius:50%;margin:22px auto;border:1px solid #f2cf95}
+.pool-list{list-style:none;padding:0;margin:0}.pool-list li{display:grid;grid-template-columns:minmax(0,1fr) auto 4.2em;align-items:center;gap:8px;border-top:1px solid #493857;padding:10px 0}
+.pool-list b{white-space:nowrap;font-size:.9em}.pool-list small{color:#e0cfe9;text-align:right}
+.pool-list .swatch{display:inline-block;width:.68em;height:.68em;margin-right:6px;border-radius:50%;background:var(--color)}
+.fee-summary{display:flex;align-items:center;gap:14px}.fee-summary strong{font-size:2em;color:#ffe29a;flex:none}.fee-summary p{text-align:left}
+.fee-strip{display:flex;height:13px;overflow:hidden;border-radius:8px;margin:10px 0 18px;gap:2px;background:#171320}
+.fee-strip i{flex-basis:0;min-width:0}
+section .fee-table td:nth-child(2){color:#ffe39a}
+@media(max-width:700px){
+ .feature-tags{justify-content:flex-start;gap:6px}.feature-tags .tag{font-size:12px;padding:.34em .44em;gap:4px}
+ .feature-tags .feature-icon{width:18px;flex-basis:18px}
+ .modes-list{display:grid;grid-template-columns:minmax(0,1fr);text-align:left}.mode-title strong{font-size:1rem}
+ .pool-list li{font-size:13px;gap:5px;grid-template-columns:minmax(0,1fr) auto 3.9em}
+ .pool-list b{font-size:12px}
+}
+
+.picker aside#choices:not([hidden]){
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ gap:9px;padding:10px;inset-inline-end:-4px;
+ max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain;
+}
+.picker aside#choices button{width:44px;height:44px;flex:0 0 44px}
+
+.role-card{position:relative;isolation:isolate;min-width:0;padding-inline-end:calc(clamp(76px,27%,140px) + 9px)}
+.role-card .role-art{position:absolute;width:clamp(72px,26%,136px);right:8px;top:50%;transform:translateY(-50%);aspect-ratio:512 / 920;background-image:url(role-art.webp);background-size:300% auto;background-repeat:no-repeat;background-position:var(--role-x) center;border-radius:9px;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);pointer-events:none}
+.role-art-0{--role-x:0%}.role-art-1{--role-x:50%}.role-art-2{--role-x:100%;aspect-ratio:512 / 620!important}
+.role-card .role-top{gap:8px}.role-card .role-top>div{min-width:0}.role-card .role-top .medal{flex-basis:35px}.role-card .role-cost{font-size:clamp(16px,4.8vw,22px);line-height:1.2}
+@media(min-width:701px) and (max-width:930px){.role-cards{grid-template-columns:1fr}.role-card{min-height:144px}.role-card .role-art{max-height:132px;width:74px}}
+@media(min-width:931px){.role-card{min-height:180px}.role-card .role-art{width:clamp(72px,28%,96px)}.role-card .role-cost{font-size:17px}}
+@media(max-width:700px){.role-card{min-height:152px}.role-card .role-top h3{font-size:clamp(14px,4vw,18px)}}
+@media(max-width:365px){.role-card .role-top .medal{display:none}.role-card .role-cost{font-size:17px}}
+
+#fee-rules{scroll-margin-top:88px}
+.fee-row{border-bottom:1px solid #654f77;padding:14px 11px}
+.fee-row:nth-of-type(even){background:#2a2036}
+.fee-head{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px}
+.fee-head h3{margin:0;text-align:left;font-size:clamp(15px,2.5vw,20px);line-height:1.35}
+.fee-head>strong,.fee-total>strong:last-child{white-space:nowrap;color:#ffe39a}
+.fee-icon{width:30px;height:30px;border-radius:50%;background:url(fee-art.webp) var(--fee-x) var(--fee-y,14.52%)/431.46% 287.64% no-repeat}
+.fee-icon-0,.fee-icon-4{--fee-x:2.46%}.fee-icon-1,.fee-icon-5{--fee-x:34.0%}.fee-icon-2,.fee-icon-6{--fee-x:65.42%}.fee-icon-3,.fee-icon-7{--fee-x:96.95%}
+.fee-icon-4,.fee-icon-5,.fee-icon-6,.fee-icon-7{--fee-y:81.14%}
+.fee-body{display:flex;align-items:flex-end;gap:6px}.fee-body p,.fee-row .fee-more{flex:1;text-align:left;line-height:1.6;font-size:.9em;margin:6px 0 2px}
+.fee-body .fee-info{margin-inline-end:-6px;flex:0 0 44px}
+.fee-row .fee-more{border:1px solid #674c7b;background:#21182c;border-radius:9px;padding:10px;margin-top:7px}
+.fee-total{display:flex;justify-content:space-between;padding:13px 10px 0}
+.player-benefit{display:flex;align-items:center;gap:4px}.player-benefit p{flex:1}.player-benefit .mode-info{margin-left:0}.promo-payback{display:block;max-width:124px;margin-top:.35em;color:#e0cfe9;font-size:.88em;font-weight:550;line-height:1.4}
+.promo-scroll{max-width:100%;overflow-x:auto;scrollbar-color:#9476ae #21182c;overscroll-behavior-inline:contain;border:1px solid #5d4770;border-radius:10px}
+.promo-scroll:focus-visible{outline:2px solid #ffe199;outline-offset:3px}
+section .promo-table{display:table;table-layout:fixed;min-width:815px;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.55;text-align:left}
+section .promo-table thead{display:table-header-group}
+section .promo-table tbody{display:table-row-group}
+section .promo-table tr{display:table-row;border:0;padding:0}
+section .promo-table td,section .promo-table th{display:table-cell;padding:11px 9px;border:0;border-bottom:1px solid #554166;vertical-align:top;text-align:left}
+section .promo-table td::before{content:none!important}
+section .promo-table th{color:#ffe3a5;background:#342545}
+section .promo-table th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid #6e567f}
+section .promo-table td:nth-child(2),section .promo-table td:nth-child(5){color:#ffe39a;font-weight:750}
+
+section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e0cfe9;text-align:left;margin:10px 1px}
+.promo-swipe{display:none}
+@media(max-width:800px){.promo-swipe{display:block}}
+
+.mode-more .mode-link{color:#ffe199;text-decoration:underline;text-underline-offset:.15em}
+
+#market-estimates{scroll-margin-top:88px}.promo-cost{white-space:nowrap}.promo-table td:nth-child(2){white-space:nowrap}
+
+.join-card h2{margin-bottom:.55em}
+.join-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.join-links a{display:flex;align-items:center;gap:8px;border:1px solid #5d4770;border-radius:12px;padding:9px;min-height:46px;background:#2a2035;color:#ffe3a5;font-weight:700;text-decoration:none;line-height:1.3}
+.join-links a:hover,.join-links a:focus-visible{border-color:#f1bf56;background:#372648}
+.join-links a i{flex:none}
+.join-x{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#372648;color:#ffe3a5;font-size:1.25em;font-weight:700;font-style:normal}
+@media(max-width:340px){.join-links{grid-template-columns:1fr}}
+
+.footer-actions{margin:16px auto 0}
+.footer-action-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.footer-action-bar .primary-action,.footer-action-bar .secondary-action{font:inherit;font-weight:800;text-align:center;text-decoration:none;min-width:0;min-height:48px;margin:0;padding:8px 15px;border-radius:28px;max-width:100%;line-height:1.35}
+.footer-action-bar .primary-action{border:1px solid #f1bf56}
+.footer-action-bar .secondary-action{border:1px solid #7c6194;background:#2a2035;color:#ffe3a5;cursor:pointer}
+.footer-action-bar .secondary-action:hover{background:#372648}
+.footer-resources{text-align:center;color:#ffe3a5;margin:10px 0 0;font-weight:650}
+.footer-resources[hidden]{display:none}
+</style>
 <body><div id="measure" style="position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none"></div><div id="layout"><header><nav><a href="#">TAPEDOG<small>XNOME CLUB</small></a><div class="picker"><button id="current" aria-label="切换语言" aria-controls="choices" aria-expanded="false"></button><aside id="choices" hidden></aside></div></nav></header><main><article></article></main></div><dialog><button aria-label="Close">×</button><div></div></dialog>
 <script>
 const fit=width=>{
@@ -36,9 +185,9 @@ AI时代，让游戏赚钱成为你的新工作|In the AI era, make earning thro
 幸运狗主人专属聘书 NFT|Lucky Dog owner appointment NFT|オーナー専用任命状NFT|오너 전용 임명장 NFT|NFT bổ nhiệm dành riêng cho chủ Lucky Dog
 第一批仅有 500 位名额|First batch limited to 500 places|第1期は500名限定|1차 500명 한정|Đợt đầu chỉ có 500 suất
 俱乐部定位｜TapeXNOME 卡牌对战社群|The club · TapeXNOME card battles|クラブ紹介｜TapeXNOME カード対戦コミュニティ|클럽 소개 · TapeXNOME 카드 대전 커뮤니티|Giới thiệu · Cộng đồng đấu thẻ TapeXNOME
-社区共创运营|Run by the community|コミュニティ共同運営|커뮤니티 공동 운영|Cộng đồng cùng vận hành
-TAPEDOG 是 TapeXNOME 的卡牌对战与社群俱乐部，主打卡牌、对战与社群运营。|TAPEDOG is the TapeXNOME club for cards, competitive play and community activities.|TAPEDOGはカード、対戦、コミュニティ運営を中心とするTapeXNOMEの対戦クラブです。|TAPEDOG은 카드와 대전, 커뮤니티 운영을 중심으로 하는 TapeXNOME의 카드 대전 클럽입니다.|TAPEDOG là CLB của TapeXNOME, tập trung vào thẻ bài, thi đấu và vận hành cộng đồng.
-三种玩法｜免费打榜 · 游戏挖矿 · 好友对战|Three ways to play|3つの遊び方|세 가지 플레이 방식|Ba cách chơi
+社区共创|Community co-creation|コミュニティ共創|커뮤니티 공동 창작|Cộng đồng đồng sáng tạo
+TapeXNOME 是卡牌游戏对战社区俱乐部，主打线上社交与娱乐。玩家可通过游戏参与奖励活动，并按规则获得收益。|TapeXNOME is a club for competitive card games and online social entertainment. Players can take part in game reward events and earn rewards under the applicable rules.|TapeXNOMEはカード対戦とオンライン交流を楽しむクラブです。プレイヤーはゲーム内の報酬イベントに参加し、ルールに沿って報酬を獲得できます。|TapeXNOME은 카드 대전과 온라인 소셜 엔터테인먼트를 위한 클럽입니다. 플레이어는 게임 보상 이벤트에 참여하고 규정에 따라 보상을 받을 수 있습니다.|TapeXNOME là câu lạc bộ đấu thẻ bài và giải trí xã hội trực tuyến. Người chơi có thể tham gia hoạt động thưởng trong game và nhận phần thưởng theo thể lệ.
+三种玩法|Three ways to play|3つの遊び方|세 가지 플레이 방식|Ba cách chơi
 免费打榜|Free rankings|無料ランキング戦|무료 랭킹전|Đua hạng miễn phí
 免费试玩，以积分参与排行榜竞争。|Play for free and compete on points.|無料で遊び、ポイントで順位を競います。|무료로 플레이하고 포인트로 순위를 겨룹니다.|Chơi miễn phí và tích điểm để đua hạng.
 合格对局产生实际手续费后释放代币。|Tokens are released after eligible matches generate actual fees.|対象試合で実際に手数料が発生するとトークンが放出されます。|유효 경기에서 실제 수수료가 발생하면 토큰이 지급됩니다.|Token được mở khóa sau khi trận đấu hợp lệ phát sinh phí thực tế.
@@ -46,34 +195,34 @@ TAPEDOG 是 TapeXNOME 的卡牌对战与社群俱乐部，主打卡牌、对战�
 玩家邀约切磋，按正式规则计费。|Invite friends to a match. Standard fees apply.|友達を誘って対戦。正式ルールに従い課金されます。|친구를 초대해 대전하며 공식 규정에 따라 수수료가 부과됩니다.|Mời bạn bè so tài, áp dụng phí theo quy định chính thức.
 三种身份｜拟议门槛与权益|Three roles · Proposed terms and benefits|3つの役割｜参加条件と特典案|세 가지 역할 · 참여 조건 및 혜택안|Ba vai trò · Điều kiện và quyền lợi dự kiến
 身份角色|Role|役割|역할|Vai trò
-NFT 价值|NFT value|NFT価値|NFT 가치|Giá trị NFT
-推广直提|Direct commission|直接紹介報酬|직접 추천 수수료|Hoa hồng trực tiếp
+参与门槛|Entry cost|参加費用|참여 비용|Chi phí tham gia
+游戏对战流水分佣|Game battle volume commission|対戦取引高に応じた手数料配分|게임 대전 거래액 기준 수수료 배분|Hoa hồng theo doanh số đấu game
 核心权益|Key benefits|主な特典|주요 혜택|Quyền lợi chính
-VIP 俱乐部主人|VIP club owner|VIPクラブオーナー|VIP 클럽 오너|Chủ CLB VIP
-推广大使|Ambassador|アンバサダー|홍보대사|Đại sứ quảng bá
-普通玩家|Player|一般プレイヤー|일반 플레이어|Người chơi thường
-仅需 1万 U 抢购|Offer at 10,000 U|限定価格 10,000 U|특가 10,000 U|Giá ưu đãi 10.000 U
-仅需 500 U 抢购，首批限量 1000 枚|Offer at 500 U · First 1,000 only|限定価格 500 U、初回1,000枚限定|특가 500 U, 첫 1,000개 한정|Giá ưu đãi 500 U, đợt đầu giới hạn 1.000 NFT
-仅需 1 U 抢购，VIP玩家 NFT|VIP player NFT on offer for 1 U|VIPプレイヤーNFT、限定価格 1 U|VIP 플레이어 NFT 특가 1 U|NFT người chơi VIP giá ưu đãi 1 U
-0.3% 分红、组队与办赛|0.3% dividends, form teams and host events|0.3%配当、チーム結成・大会開催|0.3% 배당, 팀 구성 및 대회 개최|Chia 0,3%, lập đội và tổ chức giải
-0.3% 分红、邀请与服务玩家|0.3% dividends, invite and support players|0.3%配当、プレイヤー招待・支援|0.3% 배당, 플레이어 초대 및 지원|Chia 0,3%, mời và hỗ trợ người chơi
-0.3% 分红、免费试玩|0.3% dividends and free trial|0.3%配当、無料体験|0.3% 배당, 무료 체험|Chia 0,3%, chơi thử miễn phí
-主题 NFT 聘书|Themed NFT certificates|テーマ別NFT任命状|테마별 NFT 임명장|NFT bổ nhiệm theo chủ đề
-拟议门槛与权益，以最终公布规则为准。|Terms and benefits are proposed. Final published rules apply.|参加条件と特典は提案段階です。最終発表の規則に従います。|참여 조건과 혜택은 제안 단계이며 최종 공지 규정이 적용됩니다.|Điều kiện và quyền lợi dự kiến sẽ tuân theo quy định công bố cuối cùng.
-代币经济｜总量 2.1 亿枚|Tokenomics · 210 million tokens|トークン経済｜総量2億1,000万枚|토큰 경제 · 총 2억 1천만 개|Kinh tế token · Tổng 210 triệu
+俱乐部主理人|Club Lead|クラブ主宰者|클럽 운영자|Chủ nhiệm CLB
+推广人|Promoter|プロモーター|홍보 담당자|Người quảng bá
+普通 EU 玩家|Ordinary EU Player|一般EUプレイヤー|일반 EU 플레이어|Người chơi EU
+主理人身份|Club Lead identity|クラブ主宰者資格|클럽 운영자 자격|Tư cách chủ nhiệm CLB
+推广人身份|Promoter identity|プロモーター資格|홍보 담당자 자격|Tư cách người quảng bá
+铸造专属玩家身份|Mint your player identity|専用プレイヤーIDを発行|전용 플레이어 ID 발행|Đúc danh tính người chơi riêng
+组队与办赛|Form teams and host events|チーム結成・大会開催|팀 구성 및 대회 개최|Lập đội và tổ chức giải
+邀请与服务玩家|Invite and support players|プレイヤー招待・支援|플레이어 초대 및 지원|Mời và hỗ trợ người chơi
+持币加权分红：全网有效对战流水的 0.3% 计入玩家分红池，由合资格玩家共享。|Holding-weighted distribution: 0.3% of network-wide eligible battle volume goes into the pool shared by eligible players.|保有量加重分配：ネットワーク全体の対象対戦取引高の0.3%を、対象プレイヤーの分配プールに充てます。|보유량 가중 분배: 전체 유효 대전 거래액의 0.3%를 자격을 갖춘 플레이어가 공유하는 풀에 적립합니다.|Phân phối theo trọng số nắm giữ: 0,3% doanh số đấu hợp lệ toàn mạng được đưa vào quỹ chia cho người chơi đủ điều kiện.
+俱乐部主理人聘书|Club Lead Appointment Certificates|クラブ主宰者任命状|클럽 운영자 임명장|Chứng nhận bổ nhiệm chủ nhiệm CLB
+取得专属身份并符合平台持币规则，才具备平台持币分红资格。铸造身份不等于自动分红；具体以公布规则为准。|A dedicated identity and compliance with the platform’s token-holding rules are required for holder distributions. Minting an identity does not guarantee distributions; published rules apply.|保有者向け分配には専用IDと所定のトークン保有条件が必要です。ID発行だけで分配は確約されません。公表規則が適用されます。|토큰 보유자 분배 자격에는 전용 ID와 플랫폼의 토큰 보유 조건 충족이 필요합니다. ID 발행만으로 분배가 보장되지 않으며 공지 규정이 적용됩니다.|Cần có danh tính riêng và đáp ứng quy định nắm giữ token của nền tảng để đủ điều kiện nhận phân phối. Đúc danh tính không đảm bảo được chia; áp dụng quy định công bố.
+代币经济模型|Tokenomics|トークン経済モデル|토큰 경제 모델|Mô hình kinh tế token
 总发行量|Total supply|総発行量|총발행량|Tổng cung
-游戏挖矿：有交易才能产出代币，交易多少产出多少|Mining requires transactions. Issuance scales with volume.|取引がある場合のみ、取引量に応じてトークンを発行します。|거래가 있어야 채굴되며 발행량은 거래량에 비례합니다.|Chỉ phát hành token khi có giao dịch, theo khối lượng giao dịch.
+只有游戏对战产生手续费时，才会按规则产出相应的 Xnome 代币。|Xnome tokens are issued under the game rules only when card battles generate fees.|Xnomeトークンは、対戦で手数料が発生した場合にのみ、ルールに従って発行されます。|Xnome 토큰은 게임 대전에서 수수료가 발생할 때만 규정에 따라 발행됩니다.|Token Xnome chỉ được phát hành theo thể lệ khi trận đấu phát sinh phí.
 交易挖矿池|Mining pool|取引採掘枠|거래 채굴 풀|Quỹ đào giao dịch
 筹资底池|Fundraising pool|資金調達枠|모금 풀|Quỹ huy động
 DAO / 生态|DAO / Ecosystem|DAO / エコシステム|DAO / 생태계|DAO / Hệ sinh thái
 机构预留|Institutions|機関向け枠|기관 보유분|Dự trữ tổ chức
 初始底池|Initial pool|初期プール|초기 풀|Quỹ ban đầu
-手续费分配 5%｜计费流水基准|5% fee allocation · Based on billable volume|手数料5%の配分｜課金対象取引高基準|수수료 5% 배분 · 부과 대상 거래액 기준|Phân bổ phí 5% theo doanh số tính phí
+交易手续费分配｜5%|Trading fee allocation · 5%|取引手数料の配分｜5%|거래 수수료 배분 · 5%|Phân bổ phí giao dịch · 5%
 分配项目|Allocation|配分先|배분 항목|Hạng mục
 比例|Rate|比率|비율|Tỷ lệ
 说明|Details|説明|설명|Diễn giải
-VIP 俱乐部佣金|VIP club commission|VIPクラブ報酬|VIP 클럽 수수료|Hoa hồng CLB VIP
-俱乐部主人获得其归属俱乐部有效计费流水的 1% 经营佣金|Owners receive 1% of their club’s eligible billable volume.|オーナーに所属クラブの有効課金対象取引高の1%を支給。|오너는 소속 클럽 유효 부과 거래액의 1%를 받습니다.|Chủ CLB nhận 1% doanh số tính phí hợp lệ của CLB.
+VIP 俱乐部主理人佣金|VIP Club Lead commission|VIPクラブ主宰者報酬|VIP 클럽 운영자 수수료|Hoa hồng chủ nhiệm CLB VIP
+俱乐部主理人获得其归属俱乐部有效计费流水的 1% 经营佣金。|Club Leads receive a 1% commission on their club’s eligible billable volume.|クラブ主宰者には、所属クラブの有効課金対象取引高の1%を運営報酬として配分します。|클럽 운영자는 소속 클럽 유효 부과 거래액의 1%를 운영 수수료로 받습니다.|Chủ nhiệm CLB nhận hoa hồng vận hành bằng 1% doanh số tính phí hợp lệ của CLB.
 市场推广|Marketing|マーケティング|마케팅|Tiếp thị
 推广大使获得其直接归属玩家有效计费流水的 0.15% 推广佣金|Ambassadors receive 0.15% of eligible billable volume from their direct players.|直接担当するプレイヤーの有効課金対象取引高の0.15%を大使に支給。|홍보대사는 직속 플레이어의 유효 부과 거래액 중 0.15%를 받습니다.|Đại sứ nhận 0,15% doanh số tính phí hợp lệ của người chơi trực thuộc.
 平台运营|Operations|運営|플랫폼 운영|Vận hành
@@ -90,7 +239,7 @@ Tapeup / DEX 蓄水池|Tapeup / DEX reserve|Tapeup / DEX 準備金|Tapeup / DEX 
 国库资产储备（拟配置 BNB 或 BTC）|Treasury reserves, proposed in BNB or BTC|準備資産（BNBまたはBTCを予定）|준비 자산(BNB 또는 BTC 예정)|Tài sản dự trữ, dự kiến BNB hoặc BTC
 合计|Total|合計|합계|Tổng
 百分比以计费流水为准|Percentages use billable volume|課金対象取引高を基準に算出|부과 대상 거래액 기준|Tỷ lệ tính trên doanh số chịu phí
-数据模拟测算|Illustrative calculations|試算例|모의 계산|Mô phỏng số liệu
+市场推广收益测算|Marketing earnings scenarios|プロモーション収益試算|시장 홍보 수익 예시|Ước tính thu nhập tiếp thị
 流水抽成百分比|Commission rate|歩合率|수수료율|Tỷ lệ hoa hồng
 试算流水 / 天|Volume / day|想定日次取引高|일일 예상 거래액|Doanh số / ngày
 毛佣金 / 天|Gross commission / day|日次総報酬|일일 총수수료|Hoa hồng gộp / ngày
@@ -113,23 +262,58 @@ function render(l){
 document.documentElement.lang=languages[l]
 document.querySelectorAll('aside button').forEach((b,i)=>b.setAttribute('aria-pressed',i===l))
 const t=rows.map(r=>r[l]),cards=t[71].split(','),map=(a,fn)=>a.map(fn).join('')
-const section=(n,k,s)=>'<section><h2><b>0'+n+'</b>'+t[k]+'</h2>'+s+'</section>'
+const section=(n,k,s)=>'<section'+(n===3?' id="roles"':n===6?' id="market-estimates"':'')+'><h2><b>0'+n+'</b>'+t[k]+'</h2>'+s+'</section>'
 const table=(labels,data)=>'<table class="'+(labels.length>3?'wide':'')+'"><thead><tr>'+map(labels,i=>'<th>'+t[i]+'</th>')+'</tr></thead><tbody>'+map(data,r=>'<tr>'+map(r,(v,i)=>'<td data-label="'+t[labels[i]]+'">'+v+'</td>')+'</tr>')+'</tbody></table>'
-const role=[0,1,2].map(i=>[t[i+21]+(i==2?'<small>('+t[70]+')</small>':''),[l?'100,000 U':'10万 U','5,000 U','100 U'][i]+'<small>('+t[i+24]+')</small>',['1%','0.15%','—'][i],t[27+i]])
 const fees=['1.00','0.15','1.00','0.50','0.50','0.90','0.50','0.45','5.00'].map((x,i)=>[t[44+i*2],x+'%',t[45+i*2]])
-const rates=[85.24,4.76,4.76,4.76,.48]
+const pools=[179000000,10000000,10000000,10000000,1000000], total=pools.reduce((a,b)=>a+b,0)
+const rates=pools.map(n=>100*n/total), palette=['#f1bf56','#a084eb','#66cdc1','#cf83b1','#8fbaf3','#ed986a','#a0ca7a','#d5bca8']
+const chip=(i)=>'<i class="feature-icon feature-'+i+'" aria-hidden="true"></i>'
+const hits=['游戏爆款','Hit games','話題のゲーム','인기 게임','Game nổi bật'][l]
+const modesDetail=[
+ ["从 <a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> 进入模拟区免费试玩，参加每日打榜。按拟定活动规则，每周榜单前三名可获项目方代币空投，奖励参考价值为 100 美元，具体分配及发放以正式活动规则为准。","Visit <a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> to play for free in the simulator and enter the daily leaderboard. Under the proposed event rules, the top three on each weekly leaderboard qualify for a project-token airdrop with an indicative reward value of US$100. The official rules will specify the split and distribution.","<a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> のシミュレーターで無料プレイし、日次ランキングに参加できます。イベント案では、週間ランキングの上位3名がプロジェクトトークンのエアドロップ（参考賞品価値100米ドル）の対象です。配分・配布は正式ルールに従います。","<a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> 시뮬레이션 구역에서 무료 체험하고 일일 순위에 도전하세요. 잠정 이벤트 규정에 따르면 주간 상위 3명은 프로젝트 토큰 에어드롭 대상입니다. 보상 참고 가치는 미화 100달러이며, 분배 및 지급은 공식 규정을 따릅니다.","Vào khu mô phỏng trên <a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> để chơi miễn phí và tham gia bảng xếp hạng hằng ngày. Theo thể lệ dự kiến, ba người đứng đầu bảng xếp hạng tuần sẽ nhận airdrop token dự án, với giá trị phần thưởng tham khảo là 100 USD. Cách chia và trao thưởng theo thể lệ chính thức."],
+ ['只有产生实际手续费的合格对战才会按规则产出 Xnome；发行和领取以公布规则为准。','Only eligible matches that incur a fee can produce Xnome under the published issuance and claim rules.','手数料が発生した対象対戦のみ、公開された発行・受取ルールに従ってXnomeが発行されます。','실제 수수료가 발생한 유효 대전에서만 공지된 발행 및 수령 규정에 따라 Xnome이 발행됩니다.','Chỉ trận đấu hợp lệ có phát sinh phí mới tạo ra Xnome theo quy định phát hành và nhận thưởng đã công bố.'],
+ ["计划支持通过 Telegram、TapeTape、WhatsApp 等社交平台直接向好友发送邀请。好友打开邀请后进入专属房间，即可进行卡牌对战。","The plan is to let you send match invitations directly through Telegram, TapeTape, WhatsApp, and other social platforms. Friends open the invite to join a private room for a card battle.","Telegram、TapeTape、WhatsAppなどのSNSから友達を直接招待できるようにする予定です。招待を開くと専用ルームに入り、カード対戦ができます。","Telegram, TapeTape, WhatsApp 등에서 친구에게 직접 초대장을 보낼 수 있도록 지원할 예정입니다. 친구가 초대를 열면 전용 방에서 카드 대전을 할 수 있습니다.","Dự kiến hỗ trợ gửi lời mời trực tiếp cho bạn bè qua Telegram, TapeTape, WhatsApp và các nền tảng xã hội khác. Bạn bè mở lời mời để vào phòng riêng và đấu thẻ bài."]
+]
+const detailsLabel=['查看说明','Show details','詳細を見る','자세히 보기','Xem chi tiết'][l]
+const playerRule=["普通 EU 玩家需要先以 1 U 铸造专属玩家身份，并在钱包持有 Xnome，才有资格参与持币加权分红。玩家分红池按全网有效游戏对战流水的 0.3% 计提，符合资格的玩家按持币权重瓜分。持币越多，权重越高；仅铸造身份不会自动获得分红。具体以公布规则为准。", "Ordinary EU players must mint a dedicated player identity for 1 U and hold Xnome in their wallet to qualify. The player pool is funded by 0.3% of eligible network battle volume and shared by eligible players according to their Xnome holdings. Holding more increases the weight. Minting alone does not grant payouts; published rules apply.", "一般EUプレイヤーは、1 Uで専用IDを発行し、ウォレットにXnomeを保有すると分配対象になります。有効な全体対戦取引高の0.3%を原資とし、対象者のXnome保有量に応じて分配します。IDの発行だけでは分配されません。詳細は公表規則に従います。", "일반 EU 플레이어는 1 U로 전용 ID를 발행하고 지갑에 Xnome을 보유해야 분배 대상이 됩니다. 네트워크 전체 유효 대전 거래액의 0.3%를 Xnome 보유량에 따른 가중치로 나눕니다. ID 발행만으로 분배되지 않으며, 자세한 내용은 공지 규정을 따릅니다.", "Người chơi EU cần đúc danh tính riêng với phí 1 U và giữ Xnome trong ví để đủ điều kiện. Quỹ nhận 0,3% doanh số đối chiến hợp lệ trên toàn mạng và chia theo trọng số nắm giữ Xnome. Chỉ đúc danh tính không tự động được chia; áp dụng quy định đã công bố."][l]
+const playerBenefit='<div class="player-benefit"><p>'+t[29]+'</p><button class="mode-info" type="button" aria-label="'+t[23]+' · '+detailsLabel+'" aria-expanded="false" aria-controls="player-rule"><span aria-hidden="true">!</span></button></div><p class="mode-more" id="player-rule" hidden>'+playerRule+'</p>'
+const role='<div class="role-cards">'+map([0,1,2],i=>'<div class="role-card"><i aria-hidden="true" class="role-art role-art-'+i+'"></i><div class="role-top"><i aria-hidden="true" class="medal medal-'+i+'"></i><div><h3>'+t[21+i]+'</h3><p class="role-cost">'+['10,000 USDT','500 USDT','1 U'][i]+'</p></div></div><p class="role-action">'+t[24+i]+'</p>'+(i===2?playerBenefit:'<p>'+t[27+i]+'</p>')+(i<2?'<small>'+t[19]+' · '+['1%','0.15%'][i]+'</small>':'')+'</div>')+'</div>'
+const formatPool=(x)=>l?new Intl.NumberFormat(languages[l]).format(x):({'179000000':'1.79 亿','10000000':'1,000 万','1000000':'100 万'}[x])
+const stops=rates.map((x,i)=>palette[i]+' '+rates.slice(0,i).reduce((a,b)=>a+b,0)+'% '+(i===rates.length-1?100:rates.slice(0,i+1).reduce((a,b)=>a+b,0))+'%').join(',')
+const poolLegend='<ul class="pool-list">'+map(pools,(x,i)=>'<li><span><i class="swatch" style="--color:'+palette[i]+'"></i>'+t[35+i]+'</span><b>'+formatPool(x)+' Xnome</b><small>'+rates[i].toFixed(2)+'%</small></li>')+'</ul>'
+const feeParts=[100,15,100,50,50,90,50,45],feeTotal=feeParts.reduce((a,b)=>a+b,0)
+const feeStrip='<div class="fee-strip" aria-hidden="true">'+map(feeParts,(x,i)=>'<i style="flex-grow:'+x+';background-color:'+palette[i]+'"></i>')+'</div>'
+const feeRules=[["俱乐部主理人按归属俱乐部的有效游戏对战流水分佣 1%。拟在每局结算后实时计入账户并开放提取，实际时效以上线规则为准。", "Club Leads earn 1% of eligible game battle volume in their club. The proposed design credits commissions when each match settles and permits immediate withdrawal; actual timing is subject to launch terms.", "主宰者には、所属クラブの有効対戦取引高の1%を配分します。対戦精算ごとの即時入金と出金を予定しています。実際の処理時間は開始時の規則に従います。", "주리인은 소속 클럽의 유효 대전 거래액 중 1%를 받습니다. 대전별 즉시 적립과 인출을 목표로 하며 실제 처리 시간은 시행 규정에 따릅니다.", "Chủ nhiệm CLB nhận 1% doanh số đấu hợp lệ thuộc CLB. Dự kiến ghi có khi từng trận tất toán và cho phép rút ngay; thời gian thực tế theo điều kiện khi triển khai."], ["推广人按直接归属玩家的有效游戏对战流水分佣 0.15%。拟在每局结算后实时计入账户并开放提取，实际时效以上线规则为准。", "Promoters earn 0.15% of eligible game battle volume from their directly attributed players. The proposed design credits commissions when each match settles and permits immediate withdrawal; actual timing is subject to launch terms.", "プロモーターには、直接担当するプレイヤーの有効対戦取引高の0.15%を配分します。対戦精算ごとの即時入金と出金を予定しています。実際の処理時間は開始時の規則に従います。", "홍보 담당자는 직접 유치한 플레이어의 유효 대전 거래액 중 0.15%를 받습니다. 대전별 즉시 적립과 인출을 목표로 하며 실제 처리 시간은 시행 규정에 따릅니다.", "Người quảng bá nhận 0,15% doanh số đấu hợp lệ của người chơi trực thuộc. Dự kiến ghi có khi từng trận tất toán và cho phép rút ngay; thời gian thực tế theo điều kiện khi triển khai."], ["平台运营经费由基金会管理，用于日常运营与技术维护。", "The foundation manages operating funds for day-to-day operations and technical maintenance.", "運営費は財団が管理し、日常運営と技術保守に充てます。", "재단이 운영 자금을 관리하며 일상 운영과 기술 유지보수에 사용합니다.", "Quỹ vận hành do quỹ phát triển quản lý và dùng cho hoạt động thường ngày, bảo trì kỹ thuật."], ["Tapeup / DEX 蓄水池拟通过公开链上交易定期买入 Xnome，用于流动性管理。买入不保证代币价格。", "The Tapeup / DEX reserve is intended to buy Xnome periodically through public on-chain transactions for liquidity management. Purchases do not guarantee a token price.", "Tapeup / DEX準備金は、流動性管理のため公開オンチェーン取引で定期的にXnomeを購入する予定です。価格を保証するものではありません。", "Tapeup / DEX 준비금은 유동성 관리를 위해 공개 온체인 거래로 Xnome을 정기 매입할 예정입니다. 매입이 토큰 가격을 보장하지는 않습니다.", "Dự trữ Tapeup / DEX dự kiến mua Xnome định kỳ qua giao dịch công khai trên chuỗi để quản lý thanh khoản, không bảo đảm giá token."], ["按每日对战积分榜，每 24 小时结算一次。每期释放奖池余额的 50%，分给当期积分榜前 20 名；具体分配以活动规则为准。", "The daily battle-points leaderboard settles every 24 hours. Each round distributes 50% of the prize pool balance to that round’s top 20 players under the published reward rules.", "対戦ポイントのデイリーランキングを24時間ごとに集計します。各回は賞金プール残高の50%を当期上位20名に、イベント規則に従って分配します。", "일일 대전 점수 순위를 24시간마다 정산합니다. 매 회차 상금 풀 잔액의 50%를 해당 회차 상위 20명에게 이벤트 규정에 따라 지급합니다.", "Bảng xếp hạng điểm đấu chốt mỗi 24 giờ. Mỗi kỳ phân bổ 50% số dư quỹ thưởng cho 20 người dẫn đầu theo thể lệ."], ["普通玩家持币分红拟从全网有效对战流水划出 0.3%，由已铸造专属玩家身份且钱包持有 Xnome 的玩家共享。持币越多，分配权重越高。个人分配 = 玩家分红池 × 个人权重 ÷ 所有合资格玩家的权重之和。举例：有效流水 100,000 U，玩家分红池为 300 U；个人权重若占 10%，可分得 30 U。具体权重档位以公布规则为准。", "The proposal allocates 0.3% of network-wide eligible battle volume to a shared player pool. To qualify, mint a player identity and hold Xnome in your wallet. Larger balances carry more weight. Your share is the pool multiplied by your weight divided by all eligible players’ total weight. Example: 100,000 U in eligible volume funds a 300 U pool; 10% of the total weight receives 30 U. See the published rules for the weighting tiers.", "対象対戦取引高の0.3%をプレイヤー分配プールに充てる案です。専用IDを発行し、ウォレットにXnomeを保有するプレイヤーが対象です。保有量が多いほど重みが高くなり、個人分配はプール額×本人の重み÷対象者の重みの合計です。例：対象取引高100,000 Uならプールは300 U、重みが全体の10%なら30 Uです。重みの区分は公表規則に従います。", "유효 대전 거래액의 0.3%를 플레이어 분배 풀에 배정할 예정입니다. 전용 ID를 발행하고 지갑에 Xnome을 보유해야 합니다. 보유량이 많을수록 가중치가 높으며, 개인 분배액은 풀 금액에 전체 적격 가중치 중 본인 비중을 곱해 계산합니다. 예: 거래액 100,000 U이면 풀은 300 U이고 본인 비중이 10%면 30 U입니다. 가중치 구간은 공지 규정에 따릅니다.", "Dự kiến trích 0,3% doanh số đấu hợp lệ toàn mạng vào quỹ chia cho người chơi. Người đủ điều kiện cần đúc danh tính riêng và giữ Xnome trong ví. Giữ nhiều token hơn thì trọng số cao hơn. Phần nhận bằng quy mô quỹ nhân với tỷ trọng của cá nhân trên tổng trọng số đủ điều kiện. Ví dụ: doanh số 100.000 U cho quỹ 300 U; tỷ trọng 10% nhận 30 U. Các mức trọng số theo thể lệ công bố."], ["该部分单列，由符合条件的俱乐部平均分配，不计入主理人基础佣金。", "This allocation is separate from base Club Lead commission and is split equally among eligible clubs.", "対象クラブで均等に配分し、主宰者の基本報酬には含めません。", "자격을 충족한 클럽에 균등 배분하며 클럽 운영자의 기본 수수료에는 포함하지 않습니다.", "Khoản này chia đều cho các CLB đủ điều kiện và không tính vào hoa hồng cơ bản của chủ nhiệm."], ["用于国库资产储备，拟配置 BNB 或 BTC。具体执行与披露以项目公布为准。", "This funds treasury reserves, with BNB or BTC proposed. Execution and disclosures follow project announcements.", "国庫の準備資産に充て、BNBまたはBTCでの保有を予定しています。実施と開示はプロジェクトの公表に従います。", "국고 준비자금으로 사용하며 BNB 또는 BTC 편입을 검토합니다. 집행과 공개는 프로젝트 공지를 따릅니다.", "Dùng làm dự trữ ngân quỹ, dự kiến phân bổ vào BNB hoặc BTC. Việc thực hiện và công bố theo thông báo dự án."]]
+const promoExamples=[{"headers": ["身份", "身份门槛", "分配比例", "试算有效流水", "试算毛收益", "模拟回本计算"], "rows": [["VIP 主理人", "10,000 USDT", "所属俱乐部流水 × 1.00%", "100,000 U／天", "1,000 U／天", "10,000 U ÷ 1,000 U／天 = 10 天。"], ["推广人", "500 USDT", "直接归属玩家流水 × 0.15%", "50,000 U／天", "75 U／天", "500 U ÷ 75 U／天 ≈ 6.7 天。"], ["玩家", "1 U 铸造", "全网有效流水 × 0.30% 进入玩家分红池", "全网 100,000 U／期", "池子 300 U／期；若个人权重占 10%，该期分 30 U", "不适用。玩家分红按持币权重计算。"]], "note": "以上为模拟数据，假设每天有效流水不变，按毛佣金计算，未扣除运营、持币或交易成本，不代表实际收益或回本时间。玩家算例中的 10% 是假设权重。", "swipe": "在表格内左右滑动，可查看完整对比。", "payback": ["模拟回本：10 天", "模拟回本：约 6.7 天", "符合规则并持有 Xnome，可持续参与持币分红"], "roleCost": ["投入 10,000 U", "投入 500 U", "1 U 铸造身份"]}, {"headers": ["Role", "Entry cost", "Allocation basis", "Assumed eligible volume", "Illustrative gross earnings", "Simulated payback"], "rows": [["VIP Club Lead", "10,000 USDT", "Club volume × 1.00%", "100,000 U/day", "1,000 U/day", "10,000 U ÷ 1,000 U/day = 10 days."], ["Promoter", "500 USDT", "Direct-player volume × 0.15%", "50,000 U/day", "75 U/day", "500 U ÷ 75 U/day ≈ 6.7 days."], ["Player", "1 U mint", "0.30% of network volume funds the shared player pool", "100,000 U/period, network-wide", "300 U pool; a player with 10% of the weight would receive 30 U", "Not applicable. Player distributions use holding weights."]], "note": "Hypothetical figures only, not promised earnings or payback timing. U is treated as equivalent to USDT for illustration; operating, holding, and trading costs are excluded. The 10% player weight is an example, not a fixed share.", "swipe": "Scroll the table sideways to compare all columns.", "payback": ["Simulated payback: 10 days", "Simulated payback: ~6.7 days", "Eligible Xnome holders can keep sharing in distributions"], "roleCost": ["Cost: 10,000 U", "Cost: 500 U", "Mint fee: 1 U"]}, {"headers": ["役割", "参加費用", "配分の基準", "想定対象取引高", "想定総収益", "回収試算"], "rows": [["VIP クラブ主宰者", "10,000 USDT", "所属クラブ取引高 × 1.00%", "100,000 U／日", "1,000 U／日", "10,000 U ÷ 1,000 U/日 = 10日。"], ["プロモーター", "500 USDT", "直接担当する取引高 × 0.15%", "50,000 U／日", "75 U／日", "500 U ÷ 75 U/日 ≈ 6.7日。"], ["プレイヤー", "発行費 1 U", "全体の対象取引高 × 0.30%を分配プールへ", "全体100,000 U／期", "プール300 U。本人の重みが全体の10%なら30 U", "対象外。保有量の重みで分配。"]], "note": "仮定に基づく試算で、収益や回収時期を保証しません。試算ではUをUSDT相当とし、運営・保有・取引費用を含みません。プレイヤーの10%は試算上の重みです。", "swipe": "表を横にスクロールして全項目を比較できます。", "payback": ["回収試算：10日", "回収試算：約6.7日", "条件を満たすXnome保有者は継続して分配に参加可能"], "roleCost": ["費用：10,000 U", "費用：500 U", "ID発行：1 U"]}, {"headers": ["역할", "참여 비용", "배분 기준", "가정한 유효 거래액", "가정한 총수익", "회수 기간 모의 계산"], "rows": [["VIP 클럽 운영자", "10,000 USDT", "소속 클럽 거래액 × 1.00%", "100,000 U/일", "1,000 U/일", "10,000 U ÷ 1,000 U/일 = 10일."], ["홍보 담당자", "500 USDT", "직속 플레이어 거래액 × 0.15%", "50,000 U/일", "75 U/일", "500 U ÷ 75 U/일 ≈ 6.7일."], ["플레이어", "ID 발행 1 U", "전체 유효 거래액 × 0.30%를 플레이어 풀에 배정", "전체 100,000 U/회차", "풀 300 U. 본인 가중치가 10%라면 30 U", "해당 없음. 보유량 가중치로 분배."]], "note": "가정에 따른 예시이며 수익이나 회수 시기를 보장하지 않습니다. U는 예시에서 USDT와 동등하게 계산하며 운영·보유·거래 비용은 제외합니다. 플레이어의 10% 가중치는 가정입니다.", "swipe": "표를 좌우로 움직이면 모든 항목을 비교할 수 있습니다.", "payback": ["모의 회수 기간: 10일", "모의 회수 기간: 약 6.7일", "요건을 충족한 Xnome 보유자는 계속 분배에 참여 가능"], "roleCost": ["비용: 10,000 U", "비용: 500 U", "ID 발행: 1 U"]}, {"headers": ["Vai trò", "Chi phí tham gia", "Cơ sở phân bổ", "Doanh số hợp lệ giả định", "Thu nhập gộp minh họa", "Tính hoàn vốn mô phỏng"], "rows": [["VIP chủ nhiệm CLB", "10.000 USDT", "Doanh số CLB × 1,00%", "100.000 U/ngày", "1.000 U/ngày", "10.000 U ÷ 1.000 U/ngày = 10 ngày."], ["Người quảng bá", "500 USDT", "Doanh số người chơi trực thuộc × 0,15%", "50.000 U/ngày", "75 U/ngày", "500 U ÷ 75 U/ngày ≈ 6,7 ngày."], ["Người chơi", "Đúc với 1 U", "0,30% doanh số toàn mạng vào quỹ người chơi", "100.000 U/kỳ toàn mạng", "Quỹ 300 U; 10% trọng số nhận 30 U", "Không áp dụng. Phân chia theo trọng số nắm giữ."]], "note": "Số liệu giả định, không cam kết thu nhập hay thời điểm hoàn vốn. Minh họa coi U tương đương USDT và chưa trừ chi phí vận hành, nắm giữ hoặc giao dịch. Trọng số 10% chỉ là ví dụ.", "swipe": "Vuốt ngang trong bảng để xem đủ các cột.", "payback": ["Hoàn vốn mô phỏng: 10 ngày", "Hoàn vốn mô phỏng: khoảng 6,7 ngày", "Người giữ Xnome đủ điều kiện có thể tiếp tục nhận phần chia"], "roleCost": ["Chi phí: 10.000 U", "Chi phí: 500 U", "Phí đúc: 1 U"]}]
+const promo=promoExamples[l]
+const promoTable='<p class="promo-swipe">'+promo.swipe+'</p><div class="promo-scroll" tabindex="0" role="region" aria-label="'+t[62]+'"><table class="promo-table"><colgroup><col style="width:16%"><col style="width:14%"><col style="width:18%"><col style="width:14%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr>'+map(promo.headers,x=>'<th scope="col">'+x+'</th>')+'</tr></thead><tbody>'+map(promo.rows,(row,i)=>'<tr><th scope="row">'+row[0]+'<small class="promo-payback promo-cost">'+promo.roleCost[i]+'</small><small class="promo-payback">'+promo.payback[i]+'</small></th>'+map(row.slice(1),x=>'<td>'+x+'</td>')+'</tr>')+'</tbody></table></div><p class="promo-note">'+promo.note+'</p>'
+const feeIntro=['以下比例均以有效计费流水为基准，合计 5%。','Each rate is a share of eligible billable volume. The rates total 5%.','各割合は有効課金対象取引高が基準で、合計は5%です。','각 비율은 유효 부과 거래액 기준이며 합계는 5%입니다.','Các tỷ lệ tính theo doanh số tính phí hợp lệ, tổng cộng 5%.'][l]
+const joinLinks=["https://xnome.xyz/", "https://i.tapetape.org/#a=key%3A0x43439d7e0d2dbdfe7441f1978318bed77161751b%40relay1.taperelay.com%3A4246&n=TAPE%20XNOME&t=FX0NiDZUIZkCqAuQn64vxQ&g=g2-955070bade2ff31491d7f6d59ad19db2&gn=TAPE%20XNOME%20Community&h=key%3A0x50c668bf38f9a827b1e44dbd37ca851786e7830b%40relay1.taperelay.com%3A4246", "https://x.com/xoomecard", "https://t.me/+ZXlGO5awBBkxODRh"]
+const joinLabels=[["Xnome.xyz 官网", "TapeTape 社区", "官方 Twitter", "Telegram 社区"], ["Xnome.xyz website", "TapeTape community", "Official Twitter", "Telegram community"], ["Xnome.xyz 公式サイト", "TapeTape コミュニティ", "公式Twitter", "Telegram コミュニティ"], ["Xnome.xyz 공식 사이트", "TapeTape 커뮤니티", "공식 Twitter", "Telegram 커뮤니티"], ["Trang chủ Xnome.xyz", "Cộng đồng TapeTape", "Twitter chính thức", "Cộng đồng Telegram"]][l]
+const joinTitle=['加入我们','Join us','コミュニティに参加','함께하기','Tham gia cùng chúng tôi'][l]
+const joinIcons=['<i class="fee-icon fee-icon-2" aria-hidden="true"></i>',chip(2),'<i class="join-x" aria-hidden="true">𝕏</i>','<i class="fee-icon fee-icon-1" aria-hidden="true"></i>']
+const joinSection='<section class="join-card" id="join"><h2>'+joinTitle+'</h2><div class="join-links">'+map(joinLinks,(url,i)=>'<a href="'+url.replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">'+joinIcons[i]+'<span>'+joinLabels[i]+'</span></a>')+'</div></section>'
+const footerGame=['前往游戏官网','Visit the game website','ゲーム公式サイトへ','게임 공식 사이트로','Đến trang chủ trò chơi'][l]
+const footerMore=['更多游戏资料','More game resources','ゲーム資料をもっと見る','게임 자료 더 보기','Xem thêm tài liệu trò chơi'][l]
+const footerActions='<div class="footer-actions"><div class="footer-action-bar"><a class="primary-action" href="https://xnome.xyz/">'+footerGame+'</a><button class="secondary-action details-toggle" type="button" aria-expanded="false" aria-controls="game-resources">'+footerMore+'</button></div><p class="footer-resources" id="game-resources" role="status" hidden>Coming soon</p></div>'
 const grid=map(cards,(name,i)=>'<button onclick="zoom(this)"><i class="card" style="background-position:'+([201,570,940,1310,1678][i%5]/1879*100)+'% '+((i<5?181.5:524)/605*100)+'%"></i><span>'+String(i+1).padStart(2,'0')+' · '+name+'</span></button>')
-$('article').innerHTML='<div class="crown"></div><h1>'+t[0]+'</h1><div class="brand">TAPEDOG · XNOME CLUB</div><div class="pair"><div><div class="plaque">'+t[1]+'</div></div><div class="stage" role="img" aria-label="'+t[5]+'"></div></div><div class="pair"><div class="tag">🎮 '+t[2]+' · 💎 '+t[3]+' · ⚔️ '+t[4]+'</div><div class="caption">'+t[5]+'<small>'+t[6]+' · LIMITED EDITION 001/500</small></div></div>'+
-section(1,7,'<div class="trio">'+map([2,3,8],(k,i)=>'<div class="tag">'+['🎮 ','🎴 ','🤝 '][i]+t[k]+'</div>')+'</div><p>'+t[9]+'</p>')+
-section(2,10,'<div class="trio">'+map([11,3,14],(k,i)=>'<div class="mode"><strong>'+['🏆 ','⛏️ ','⚔️ '][i]+t[k]+'</strong><small>'+t[[12,13,15][i]]+'</small></div>')+'</div>')+
-section(3,16,table([17,18,19,20],role)+'<h3>🏆 '+t[6]+' · '+t[30]+'</h3><div class="grid">'+grid+'</div><small>'+t[31]+'</small>')+
-section(4,32,'<p>'+t[33]+' ‧ 210,000,000 TAPEDOG ｜ '+t[34]+'</p><div class="bar">'+map(rates,(x,i)=>'<i style="width:'+x+'%;background:'+['#da9c31','#ba8133','#975225','#76371d','#45220b'][i]+'"></i>')+'</div><div class="pair"><div class="coin"></div><div class="allocation">'+map(rates,(x,i)=>'<div><b>'+x.toFixed(2)+'%</b>'+t[35+i]+'<strong>'+(l?['179M','10M','10M','10M','1M']:['1.79亿枚','1,000万枚','1,000万枚','1,000万枚','100万枚'])[i]+'</strong></div>')+'</div></div>')+
-section(5,40,table([41,42,43],fees))+
-section(6,62,table([17,63,64,65,66],[[t[21],'1.00%','100,000 U','1,000 U','10,000 U ÷ 1,000 U = 10 '+t[67]],[t[22],'0.15%','50,000 U','75 U','500 U ÷ 75 U ≈ 6.7 '+t[67]],[t[23],'/','10,000 U',t[68],'0.1% - 1% '+t[69]]]))+'<footer>✧　TAPEDOG '+(l?'XNOME CLUB':'幸运狗俱乐部')+'　✧</footer>'
+$('article').innerHTML='<div class="masthead"><h1>'+t[0]+'</h1><div class="brand">TAPEDOG · XNOME CLUB</div><div class="pair"><div><div class="plaque">'+t[1]+'</div></div><div class="stage" role="img" aria-label="'+t[5]+'"></div></div><div class="pair"><div class="tag">'+t[2]+' · '+t[3]+' · '+t[4]+'</div><div class="caption">'+t[5]+'<small>'+t[6]+' · LIMITED EDITION 001/500</small></div></div><a class="primary-action" href="#roles">'+['查看参与身份','Explore roles','参加区分を見る','참여 유형 보기','Xem vai trò'][l]+'</a></div>'+
+section(1,7,'<div class="trio feature-tags">'+map([t[2],hits,t[8]],(label,i)=>'<div class="tag">'+chip(i)+label+'</div>')+'</div><p>'+t[9]+'</p>')+
+section(2,10,'<div class="trio modes-list">'+map([11,3,14],(k,i)=>'<div class="mode"><div class="mode-title">'+chip(i+3)+'<strong>'+t[k]+'</strong><button class="mode-info" type="button" aria-label="'+t[k]+' · '+detailsLabel+'" aria-expanded="false" aria-controls="mode-info-'+i+'"><span aria-hidden="true">!</span></button></div><p class="mode-copy">'+t[[12,13,15][i]]+'</p><p class="mode-more" id="mode-info-'+i+'" hidden>'+modesDetail[i][l]+'</p></div>')+'</div>')+
+section(3,16,role+'<h3>'+t[6]+' · '+t[30]+'</h3><div class="grid">'+grid+'</div>')+
+section(4,32,'<p class="supply-line">'+t[33]+' <strong>210,000,000 Xnome</strong></p><p class="token-rule">'+t[34]+'</p><div class="token-pie" aria-hidden="true" style="background-image:conic-gradient('+stops+')"></div>'+poolLegend)+
+section(5,40,'<div id="fee-rules" class="fee-details"><div class="fee-summary"><strong>'+(feeTotal/100).toFixed(0)+'%</strong><p>'+feeIntro+'</p></div>'+feeStrip+map(fees.slice(0,8),(row,i)=>'<div class="fee-row"><div class="fee-head"><i class="fee-icon fee-icon-'+i+'" aria-hidden="true"></i><h3>'+row[0]+'</h3><strong>'+row[1]+'</strong></div><div class="fee-body"><p>'+row[2]+'</p><button class="mode-info fee-info" type="button" aria-label="'+row[0]+' · '+detailsLabel+'" aria-controls="fee-rule-'+i+'" aria-expanded="false"><span aria-hidden="true">!</span></button></div><p class="mode-more fee-more" id="fee-rule-'+i+'" hidden>'+feeRules[i][l]+'</p></div>')+'<div class="fee-total"><strong>'+fees[8][0]+'</strong><strong>'+fees[8][1]+'</strong></div></div>')+
+section(6,62,promoTable)+joinSection+footerActions+'<footer>✧　TAPEDOG '+(l?'XNOME CLUB':'幸运狗俱乐部')+'　✧</footer>'
 $('#current').innerHTML=document.querySelectorAll('aside button')[l].innerHTML
 $('#current').setAttribute('aria-label',['切换语言','Change language','言語を変更','언어 변경','Đổi ngôn ngữ'][l])
 toggle(false)
 }
+$('article').addEventListener('click',e=>{
+ const b=e.target.closest('.mode-info, .details-toggle'); if(!b)return;
+ const panel=document.getElementById(b.getAttribute('aria-controls'));
+ const open=b.getAttribute('aria-expanded')==='true';
+ b.setAttribute('aria-expanded',String(!open)); panel.hidden=open;
+})
 function zoom(b){$('dialog div').innerHTML=b.innerHTML;dialog.showModal()}
 dialog.onclick=()=>dialog.close()
 function toggle(open){
