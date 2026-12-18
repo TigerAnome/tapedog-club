@@ -25,7 +25,7 @@ dialog{width:min(90vw,380px);text-align:center;background:#2a1e38;color:var(--in
 #testnet-mint{margin-top:14px}
 #testnet-mint h2{font-size:1rem;margin:0 0 6px}
 #testnet-mint p{font-size:.82rem;color:var(--muted);line-height:1.5;margin:8px 0}
-#testnet-mint [hidden]{display:none}
+#testnet-mint [hidden]{display:none}#testnet-mint .testnet-network-help{margin:10px 0;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}#testnet-mint .testnet-network-help summary{cursor:pointer;color:#ffdfa2}
 #testnet-mint .test-result-card{text-align:center;margin:12px auto;max-width:110px;border:1px solid var(--line);overflow:hidden;border-radius:9px}
 #testnet-mint .test-result-art{height:84px;overflow:hidden}
 #testnet-mint .test-result-art img{width:100%;height:auto;display:block;image-rendering:pixelated}
@@ -81,7 +81,11 @@ function installMint({root, config, provider=window.ethereum, samples=[], onStep
  const button=el('button',t('連接錢包','Connect wallet'));button.type='button';button.className='cta';
  const status=el('p','');status.setAttribute('role','status');
  const result=el('div','');
- root.replaceChildren(title,note,button,status,result);
+ const manual=el('details','');manual.className='testnet-network-help';
+ manual.append(el('summary',t('TP 手動切換／新增測試網','Add or switch to testnet manually in TP')));
+ const instructions=el('p',t('在 TP 的錢包清單選 BNB Smart Chain Testnet。若沒有這個網路，先在 TP 設定新增自訂網路，再從測試網錢包開啟這個網址。','Choose BNB Smart Chain Testnet in your TP wallet list. If it is missing, add the custom network in TP, then reopen this URL from the testnet wallet.'));
+ manual.append(instructions,el('p','BNB Smart Chain Testnet · Chain ID 97 · tBNB'),el('p','RPC: https://data-seed-prebsc-1-s1.bnbchain.org:8545'),el('p','Explorer: https://testnet.bscscan.com/'));
+ root.replaceChildren(title,note,button,status,result,manual);
  let address='', busy=false, epoch=0, poll;
  const stopPoll=()=>{if(poll){clearInterval(poll);poll=null;}};
  const rpc=(method,params=[])=>provider.request({method,params});
@@ -121,7 +125,25 @@ function installMint({root, config, provider=window.ethereum, samples=[], onStep
    if(busy)return;if(!provider){status.textContent=t('請用支援 BSC 測試網的錢包瀏覽器開啟。','Open with a wallet browser that supports BSC testnet.');return;}
    busy=true;button.disabled=true;
    try{
-     if(!await network()){clear();status.textContent=t('先在錢包切換到 BSC 測試網（97）。','Switch your wallet to BSC testnet (97) first.');return;}
+     if(!await network()){
+       address=''; result.replaceChildren(); onStep(1);
+       status.textContent=t('請在錢包確認切換到 BSC 測試網。','Confirm the switch to BSC testnet in your wallet.');
+       try{
+         const params=[{chainId:'0x61'}];
+         try{await rpc('wallet_switchEthereumChain',params);}
+         catch(error){
+           const code=Number(error?.data?.originalError?.code??error?.code);
+           if(code!==4902&&!/unrecognized chain|unknown chain|chain not added/i.test(String(error?.message??'')))throw error;
+           await rpc('wallet_addEthereumChain',[{chainId:'0x61',chainName:'BNB Smart Chain Testnet',nativeCurrency:{name:'Testnet BNB',symbol:'tBNB',decimals:18},rpcUrls:['https://data-seed-prebsc-1-s1.bnbchain.org:8545'],blockExplorerUrls:['https://testnet.bscscan.com/']}]);
+           if(!await network())await rpc('wallet_switchEthereumChain',params);
+         }
+         if(!await network())throw Error('Network switch not confirmed');
+       }catch(error){
+         manual.open=true;
+         status.textContent=Number(error?.code)===4001?t('你取消了切換。切換後再點「連接錢包」。','Switch cancelled. Connect again after switching.'):t('錢包未切到測試網。請按下方參數在 TP 手動新增或切換，再用該測試網錢包重新開啟本頁。','Wallet is not on testnet. Add or switch to the network below in TP, then reopen this page from that testnet wallet.');
+         return;
+       }
+     }
      if(!address){
        const [account]=await rpc('eth_requestAccounts');
        if(!/^0x[\da-f]{40}$/i.test(account))throw Error('account');
