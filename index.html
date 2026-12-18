@@ -204,8 +204,8 @@ section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e
   #layout .masthead {
     display: grid;
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    grid-template-areas: "brand stage" "title stage" "plaque stage" "tag stage" "action caption";
-    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas: "brand stage" "title stage" "plaque stage" "action caption";
+    grid-template-rows: auto auto auto auto;
     align-content: center; align-items: start;
     column-gap: clamp(24px, 4vw, 62px); row-gap: 12px;
     padding: clamp(30px, 4vw, 58px); margin: 0;
@@ -235,12 +235,6 @@ section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e
     padding: 0; border: 0; border-radius: 0; background: none; color: #f3e6d5;
     text-align: start; font-size: clamp(17px, 1.62vw, 24px);
     line-height: 1.48; font-weight: 650; text-wrap: pretty;
-  }
-  #layout .masthead > .pair > .tag {
-    grid-area: tag; justify-self: start; margin: 0; width: fit-content;
-    max-width: 100%; padding: 7px 13px; white-space: normal;
-    border-radius: 14px; text-align: start; line-height: 1.4;
-    font-size: clamp(13px, 1.17vw, 17px);
   }
   #layout .masthead > .pair > .stage {
     grid-area: stage; align-self: end; width: 100%; max-width: none; min-width: 0;
@@ -402,7 +396,7 @@ const languages=['zh','en','ja','ko','vi'],names=['繁體中文','English','日�
 const rows=`
 一圖讀懂幸運狗遊戲俱樂部|Lucky Dog Gaming Club at a Glance|ひと目でわかるラッキードッグ・ゲーミングクラブ|한눈에 보는 럭키독 게임 클럽|Tổng quan Câu lạc bộ Game Lucky Dog
 AI 時代，讓打遊戲成為你的新工作。|In the AI era, make gaming your new job.|AI時代、ゲームをあなたの新しい仕事に。|AI 시대, 게임을 당신의 새로운 일로.|Kỷ nguyên AI, hãy biến việc chơi game thành công việc mới của bạn.
-邊玩邊賺|Play to earn|遊んで稼ぐ|플레이로 수익 얻기|Chơi để kiếm tiền
+邊賺邊玩|Play to earn|遊んで稼ぐ|플레이로 수익 얻기|Chơi để kiếm tiền
 遊戲挖礦|Game mining|ゲームマイニング|게임 채굴|Đào token qua trò chơi
 持幣分紅|Holder dividends|保有者配当|보유자 배당|Chia lợi nhuận cho người giữ token
 「幸運狗遊戲俱樂部」主理人專屬聘書 NFT|Lucky Dog Gaming Club · Exclusive Club Lead Appointment NFT|ラッキードッグ・ゲーミングクラブ主宰者専用の任命状 NFT|럭키독 게임 클럽 운영자 전용 임명장 NFT|NFT thư bổ nhiệm dành riêng cho chủ nhiệm Câu lạc bộ Game Lucky Dog
@@ -507,7 +501,6 @@ const fees=['1.00','0.15','1.00','0.50','0.50','0.90','0.50','0.45','5.00'].map(
 const pools=[179000000,10000000,10000000,10000000,1000000], total=pools.reduce((a,b)=>a+b,0)
 const rates=pools.map(n=>100*n/total), palette=['#f1bf56','#a084eb','#66cdc1','#cf83b1','#8fbaf3','#ed986a','#a0ca7a','#d5bca8']
 const chip=(i)=>'<i class="feature-icon feature-'+i+'" aria-hidden="true"></i>'
-const hits=['遊戲爆款','Hit games','話題のゲーム','인기 게임','Game nổi bật'][l]
 const freePlayer=[["免費玩家","免費參加","直接進入免費體驗區","免費體驗區採用與正式對戰相同的對戰規則。你可以用體驗金幣練習卡組搭配、出牌順序和臨場判斷，爲正式對戰做好準備。","每位免費玩家可使用 10,000 枚體驗金幣。","使用體驗金幣挑戰周榜。每週前三名共分 100 美元，實際分配以活動規則爲準。","當週金幣用完，可通過觀看廣告或邀請好友獲得額外體驗金幣，繼續參加免費對戰。"],["Free player","No entry fee","Enter the free-play area directly","Free play follows the same match rules as official play. Use practice coins to test deck builds, refine your card sequencing, and sharpen your decisions before playing official matches.","Each free player receives 10,000 practice coins to play.","Use practice coins to compete on the weekly leaderboard. The top three share a US$100 weekly prize pool. The event rules determine the split.","If you run out before the week ends, watch ads or invite friends to earn extra practice coins and keep playing for free."],["無料プレイヤー","参加無料","無料体験エリアに直接参加","無料体験では正式対戦と同じ対戦ルールを使用します。体験用コインでデッキ構成やカードを出す順番、対戦中の判断を練習し、正式対戦に備えましょう。","無料プレイヤーには体験用コイン10,000枚が付与されます。","体験用コインで週間ランキングに挑戦できます。上位3名で毎週100米ドルの賞金を分配します。配分はイベント規約に従います。","週の途中でコインがなくなった場合は、広告を視聴するか友達を招待してコインを追加し、無料でプレイを続けられます。"],["무료 플레이어","무료 참가","무료 체험 구역에 바로 입장","무료 체험에는 정식 대전과 동일한 대전 규칙이 적용됩니다. 체험 코인으로 덱 구성, 카드 사용 순서, 상황 판단을 연습하며 정식 대전을 준비할 수 있습니다.","무료 플레이어마다 체험 코인 10,000개가 제공됩니다.","체험 코인으로 주간 순위에 도전하세요. 상위 3명이 주간 상금 100달러를 나눕니다. 배분은 이벤트 규정에 따릅니다.","주간 종료 전에 코인을 모두 쓰면 광고를 보거나 친구를 초대해 체험 코인을 추가로 얻고 무료로 계속 플레이할 수 있습니다."],["Người chơi miễn phí","Tham gia miễn phí","Vào thẳng khu trải nghiệm miễn phí","Khu trải nghiệm miễn phí áp dụng cùng luật thi đấu như chế độ chính thức. Dùng xu trải nghiệm để luyện cách xây bộ bài, thứ tự ra bài và xử lý tình huống trước khi vào trận chính thức.","Mỗi người chơi miễn phí nhận 10.000 xu trải nghiệm.","Dùng xu trải nghiệm để thi đấu trên bảng xếp hạng tuần. Ba người đứng đầu chia quỹ thưởng 100 USD mỗi tuần theo thể lệ sự kiện.","Nếu hết xu trước khi tuần kết thúc, hãy xem quảng cáo hoặc mời bạn bè để nhận thêm xu và tiếp tục chơi miễn phí."]][l];
 const modesDetail=[
  ["從 <a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> 進入免費體驗區。 免費體驗區採用與正式對戰相同的對戰規則。你可以用體驗金幣練習卡組搭配、出牌順序和臨場判斷，爲正式對戰做好準備。 每位免費玩家可使用 10,000 枚體驗金幣。 使用體驗金幣挑戰周榜。每週前三名共分 100 美元，實際分配以活動規則爲準。 當週金幣用完，可通過觀看廣告或邀請好友獲得額外體驗金幣，繼續參加免費對戰。","Visit <a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> to enter the free-play area. Free play follows the same match rules as official play. Use practice coins to test deck builds, refine your card sequencing, and sharpen your decisions before playing official matches. Each free player receives 10,000 practice coins to play. Use practice coins to compete on the weekly leaderboard. The top three share a US$100 weekly prize pool. The event rules determine the split. If you run out before the week ends, watch ads or invite friends to earn extra practice coins and keep playing for free.","<a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a> の無料体験エリアに参加できます。 無料体験では正式対戦と同じ対戦ルールを使用します。体験用コインでデッキ構成やカードを出す順番、対戦中の判断を練習し、正式対戦に備えましょう。 無料プレイヤーには体験用コイン10,000枚が付与されます。 体験用コインで週間ランキングに挑戦できます。上位3名で毎週100米ドルの賞金を分配します。配分はイベント規約に従います。 週の途中でコインがなくなった場合は、広告を視聴するか友達を招待してコインを追加し、無料でプレイを続けられます。","<a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a>에서 무료 체험 구역에 입장할 수 있습니다. 무료 체험에는 정식 대전과 동일한 대전 규칙이 적용됩니다. 체험 코인으로 덱 구성, 카드 사용 순서, 상황 판단을 연습하며 정식 대전을 준비할 수 있습니다. 무료 플레이어마다 체험 코인 10,000개가 제공됩니다. 체험 코인으로 주간 순위에 도전하세요. 상위 3명이 주간 상금 100달러를 나눕니다. 배분은 이벤트 규정에 따릅니다. 주간 종료 전에 코인을 모두 쓰면 광고를 보거나 친구를 초대해 체험 코인을 추가로 얻고 무료로 계속 플레이할 수 있습니다.","Vào khu trải nghiệm miễn phí trên <a class=\"mode-link\" href=\"https://xnome.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\">xnome.xyz</a>. Khu trải nghiệm miễn phí áp dụng cùng luật thi đấu như chế độ chính thức. Dùng xu trải nghiệm để luyện cách xây bộ bài, thứ tự ra bài và xử lý tình huống trước khi vào trận chính thức. Mỗi người chơi miễn phí nhận 10.000 xu trải nghiệm. Dùng xu trải nghiệm để thi đấu trên bảng xếp hạng tuần. Ba người đứng đầu chia quỹ thưởng 100 USD mỗi tuần theo thể lệ sự kiện. Nếu hết xu trước khi tuần kết thúc, hãy xem quảng cáo hoặc mời bạn bè để nhận thêm xu và tiếp tục chơi miễn phí."],
@@ -562,8 +555,8 @@ const tutorialPane=map(tutorials,([id,url],i)=>{
 });
 const footerActions='<div class="footer-actions"><div class="footer-action-bar"><a class="primary-action" href="https://xnome.xyz/">'+xnomeMark+footerGame+'</a><button class="secondary-action details-toggle" type="button" aria-expanded="false" aria-controls="game-resources">'+footerMore+'</button></div><div class="footer-resources tutorial-grid" id="game-resources" hidden>'+tutorialPane+'</div></div>'
 const grid=map(cards.slice(0,6),(name,i)=>'<button onclick="zoom(this)"><i class="card" style="background-position:'+([201,570,940,1310,1678][i%5]/1879*100)+'% '+((i<5?181.5:524)/605*100)+'%"></i><span>'+String(i+1).padStart(2,'0')+' · '+name+'</span></button>')
-$('article').innerHTML='<div class="masthead"><h1>'+t[0]+'</h1><div class="brand">TAPEDOG · XNOME CLUB</div><div class="pair"><div><div class="plaque">'+t[1]+'</div></div><div class="stage" role="img" aria-label="'+(['TAPEDOG 與火星人並肩出牌','TAPEDOG and the TapeOut Martians face the card battle together','TAPEDOGとTapeOutの火星人が並んでカード対戦に臨む','TAPEDOG와 TapeOut 화성인이 나란히 카드 대결에 나서는 장면','TAPEDOG và các chiến binh Sao Hỏa của TapeOut sát cánh đấu thẻ'][l])+'"></div></div><div class="pair"><div class="tag">'+t[2]+' · '+t[3]+' · '+t[4]+'</div><div class="caption">'+t[5]+'<small>'+t[6]+' · '+['限量版','LIMITED EDITION','限定版','한정판','BẢN GIỚI HẠN'][l]+' 001/500</small></div></div><a class="primary-action" href="#roles">'+['查看參與身份','Explore roles','参加区分を見る','참여 유형 보기','Xem vai trò'][l]+'</a></div>'+
-section(1,7,'<div class="trio feature-tags">'+map([t[2],hits,t[8]],(label,i)=>'<div class="tag">'+chip(i)+label+'</div>')+'</div><p>'+t[9]+'</p>')+
+$('article').innerHTML='<div class="masthead"><h1>'+t[0]+'</h1><div class="brand">TAPEDOG · XNOME CLUB</div><div class="pair"><div><div class="plaque">'+t[1]+'</div></div><div class="stage" role="img" aria-label="'+(['TAPEDOG 與火星人並肩出牌','TAPEDOG and the TapeOut Martians face the card battle together','TAPEDOGとTapeOutの火星人が並んでカード対戦に臨む','TAPEDOG와 TapeOut 화성인이 나란히 카드 대결에 나서는 장면','TAPEDOG và các chiến binh Sao Hỏa của TapeOut sát cánh đấu thẻ'][l])+'"></div></div><div class="pair"><div class="caption">'+t[5]+'<small>'+t[6]+' · '+['限量版','LIMITED EDITION','限定版','한정판','BẢN GIỚI HẠN'][l]+' 001/500</small></div></div><a class="primary-action" href="#roles">'+['查看參與身份','Explore roles','参加区分を見る','참여 유형 보기','Xem vai trò'][l]+'</a></div>'+
+section(1,7,'<div class="trio feature-tags">'+map([t[2],t[3],t[4]],(label,i)=>'<div class="tag">'+chip(i)+label+'</div>')+'</div><p>'+t[9]+'</p>')+
 section(2,10,'<div class="trio modes-list">'+map([11,3,14],(k,i)=>'<div class="mode"><div class="mode-title">'+chip(i+3)+'<strong>'+t[k]+'</strong><button class="mode-info" type="button" aria-label="'+t[k]+' · '+detailsLabel+'" aria-expanded="false" aria-controls="mode-info-'+i+'"><span aria-hidden="true">!</span></button></div><p class="mode-copy">'+t[[12,13,15][i]]+'</p><p class="mode-more" id="mode-info-'+i+'" hidden>'+modesDetail[i][l].replace('>xnome.xyz</a>', '>'+xnomeMark+'xnome.xyz</a>')+'</p></div>')+'</div>')+
 section(3,16,role+'<h3>'+t[6]+' · '+t[30]+'</h3><div class="grid">'+grid+'</div>'+nftBtn)+
 section(4,32,'<p class="supply-line">'+t[33]+' <strong>'+xnomeMark+'210,000,000 Xnome</strong></p><p class="token-rule">'+t[34]+'</p><div class="token-pie" aria-hidden="true" style="background-image:conic-gradient('+stops+')"></div>'+poolLegend)+
