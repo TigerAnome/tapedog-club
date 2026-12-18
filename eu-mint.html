@@ -211,12 +211,24 @@ function userRejected(err){
     const x=stack.pop();if(!x||seen.has(x))continue;seen.add(x);
     if(typeof x==='object'){
       if(Number(x.code)===4001||x.code==='ACTION_REJECTED')return true;
-      stack.push(x.error,x.data,x.cause,x.originalError,x.message,x.reason);
+      stack.push(x.error,x.data,x.cause,x.originalError,x.message,x.reason,x.result,x.response,x.details,x.shortMessage);
     }else if(typeof x==='string'){
+      if(x.length<2048&&/^[{[]/.test(x.trim())){try{stack.push(JSON.parse(x));}catch{}}
       if(/\b(?:user\s+(?:(?:has\s+)?(?:rejected|denied|cancelled|canceled|declined)|did not approve)|(?:rejected|denied|cancelled|canceled|declined)\s+by\s+(?:the\s+)?user)\b|^(?:cancelled|canceled|user cancel|user reject|rejected by user)[.!]?$|(?:用戶|用户|使用者)(?:已|主動|主动)?(?:取消|拒絕|拒绝)/i.test(x.trim()))return true;
     }
   }
   return false;
+}
+function walletTxHash(reply){
+  for(let depth=0;depth<5&&reply;depth++){
+    if(typeof reply==='string'&&hash(reply))return reply;
+    if(typeof reply==='string'&&reply.length<2048&&/^[{[]/.test(reply.trim())){
+      try{reply=JSON.parse(reply);continue;}catch{return;}
+    }
+    if(typeof reply!=='object')return;
+    for(const h of [reply.hash,reply.transactionHash])if(typeof h==='string'&&hash(h))return h;
+    reply=reply.result;
+  }
 }
 const codeHex=x=>/^0x(?:[\da-f]{2})+$/i.test(x);
 const bytes=x=>Uint8Array.from(x.match(/.{2}/g)??[],v=>parseInt(v,16));
@@ -511,7 +523,12 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     const [now,latest,queued]=await Promise.all([readHead(),...['latest','pending'].map(tag=>pendingRead('eth_getTransactionCount',[a,tag]).then(BigInt))]);
     // After the on-chain expiry an old mint request cannot pay the mint amount. Don't retry while any nonce is queued.
     if(now>BigInt(pending.deadline)&&latest===queued){
-      await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();result.replaceChildren();flowStage(0);button.textContent=t[3];status.textContent=resume[1];return true;
+      // Read ownership again after observing an expired on-chain deadline.
+      const settled=await num(S.identity+word(a));
+      await active(e,a);
+      if(settled){await show(settled,e,a,false);return true;}
+      if(localStorage.getItem(key(a))!==raw)return true;
+      localStorage.removeItem(key(a));stop();clearQuote();result.replaceChildren();flowStage(0);button.textContent=t[3];status.textContent=resume[1];return true;
     }
     return true;
   };
@@ -600,20 +617,31 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
         if(localStorage.getItem(k))return;
         // Preserve the wallet's nonce selection; never supply/replace a nonce. Persist before asking the wallet.
         const pending={deadline:q.deadline.toString(),nonce:latest.toString()};
-        localStorage.setItem(k,JSON.stringify(pending));flowStage(4,1);setStatus(12);
-        try{
-          const reply=await rpc('eth_sendTransaction',[tx]);
-          const txHash=[reply,reply?.result,reply?.hash,reply?.transactionHash].find(hash);
-          if(!txHash){if(userRejected(reply))throw reply;throw Error('pending');}
-          localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));if(epoch===e)showChainWait(txHash);
-        }catch(err){
-          if(userRejected(err)){
-            localStorage.removeItem(k);if(epoch===e){stop();result.replaceChildren();}
-          }else{
-            waitForReceipt(e,a);
+        pending.requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+        const marker=JSON.stringify(pending);
+        localStorage.setItem(k,marker);flowStage(4,1);setStatus(12);
+        let timer;
+        // A wallet webview can lose its callback after a dismissal or refresh.
+        // Release the UI, not the payment guard; a late callback may still arrive.
+        const outcome=Promise.resolve().then(()=>rpc('eth_sendTransaction',[tx])).then(reply=>{
+          const txHash=walletTxHash(reply);
+          if(txHash){
+            if(localStorage.getItem(k)===marker)localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));
+            return 'sent';
           }
-          throw err;
-        }
+          throw reply||Error('pending');
+        }).catch(err=>{
+          if(!userRejected(err))return 'unknown';
+          if(localStorage.getItem(k)!==marker)return 'unknown';
+          localStorage.removeItem(k);
+          if(epoch===e&&equal(account,a)){
+            stop();result.replaceChildren();clearQuote();flowStage(0);
+            button.textContent=t[3];status.textContent=resume[0];
+          }
+          return 'cancelled';
+        });
+        const state=await Promise.race([outcome,new Promise(resolve=>{timer=setTimeout(()=>resolve('unknown'),15000);})]).finally(()=>clearTimeout(timer));
+        if(state!=='cancelled'&&epoch===e)waitForReceipt(e,a);
       };
       if(globalThis.navigator?.locks)await navigator.locks.request(k,send);else await send();
       if(e===epoch)await refresh(e,a);
@@ -627,6 +655,10 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
   });
   window.addEventListener?.('ethereum#initialized',()=>{void checkExisting();},{once:true});
   window.addEventListener?.('pageshow',e=>{if(e.persisted)reset();});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState!=='visible'||busy||!account||ownedId)return;
+    try{if(localStorage.getItem(key(account)))void checkExisting();}catch{}
+  });
   void checkExisting();
   function resetAfterFailure(){account='';ownedId=0n;clearQuote();flowStage(0);mintVisibility(false);button.textContent=t[2];}
 }
