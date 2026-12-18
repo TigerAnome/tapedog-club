@@ -169,7 +169,7 @@ section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e
 .free-symbol{font-size:1.5em;line-height:1;flex:none}.free-steps{padding-inline-start:1.25em;margin:.45em 0 0;font-size:.9em;color:var(--muted)}.free-steps li+li{margin-top:.3em}.free-rule{margin:.55em 0 0}
 .role-calc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;margin-top:7px;padding:4px 9px;border:1px solid #74578a;border-radius:10px;background:#30233e;color:#ffe2a1;text-align:center;font-size:.8em;line-height:1.2}.role-calc span:first-child{font-size:1.25em}.role-calc:hover,.role-calc:focus-visible{background:#453055}
 .role-card.with-calc{display:grid;grid-template-columns:minmax(0,1fr) clamp(108px,40%,168px);gap:8px;padding-inline-end:clamp(8px,2vw,15px)}.role-copy{min-width:0}.role-side{display:grid;grid-template-columns:minmax(44px,.85fr) minmax(0,1.15fr);gap:4px;align-self:center;align-items:end}.role-side .role-art{position:relative;top:auto;right:auto;width:100%;transform:none;max-height:none}.role-side .role-calc{margin:0 0 3px;padding:4px 2px;overflow-wrap:anywhere;font-size:clamp(10px,3vw,12px)}.role-calc svg{width:20px;height:20px;flex:none}@media(max-width:355px){.role-card.with-calc{grid-template-columns:minmax(0,1fr) 74px}.role-side{grid-template-columns:1fr;gap:6px}.role-side .role-art{grid-row:1;width:100%}.role-side .role-calc{margin:0}}
-</style>
+.role-card.with-calc{grid-template-columns:minmax(0,1fr) clamp(70px,25%,113px);align-items:center;column-gap:9px;row-gap:8px}.role-card.with-calc .role-side{display:block;min-width:0;align-self:center}.role-card.with-calc .role-art{display:block;width:100%;max-height:150px}.role-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;padding-top:9px;border-top:1px solid #51405d}.role-actions .role-calc,.role-mint{margin:0;min-height:44px;border-radius:9px;padding:7px 6px;font:inherit;font-size:.82rem;font-weight:750;line-height:1.2;overflow-wrap:anywhere}.role-actions .role-calc{flex-direction:row;gap:6px}.role-mint{border:1px solid #edc771;background:linear-gradient(#f9e2a0,#e4b659);color:#2a1a20;cursor:pointer}.role-mint:focus-visible,#mintDialogClose:focus-visible{outline:2px solid #fff0c4;outline-offset:2px}.role-mint:active{transform:translateY(1px)}#mintDialog{padding:20px 15px;width:min(82vw,300px)}#mintDialog h2{margin:0 0 14px;font-size:1.2rem}#mintDialogClose{margin:0 auto;min-height:42px;min-width:90px;padding:5px 12px;border:1px solid #8f6aa4;border-radius:8px;background:#382947;color:#ffe9ae;font-size:.9rem;cursor:pointer}</style>
 <body><!-- Calculator icon: https://lucide.dev/icons/calculator
 ISC License
 
@@ -186,7 +186,7 @@ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
 WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
---><div id="measure" style="position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none"></div><div id="layout"><header><nav><a href="#">TAPEDOG<small>XNOME CLUB</small></a><div class="picker"><button id="current" aria-label="切换语言" aria-controls="choices" aria-expanded="false"></button><aside id="choices" hidden></aside></div></nav></header><main><article></article></main></div><dialog><button aria-label="Close">×</button><div></div></dialog>
+--><div id="measure" style="position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none"></div><div id="layout"><header><nav><a href="#">TAPEDOG<small>XNOME CLUB</small></a><div class="picker"><button id="current" aria-label="切换语言" aria-controls="choices" aria-expanded="false"></button><aside id="choices" hidden></aside></div></nav></header><main><article></article></main></div><dialog><button aria-label="Close">×</button><div></div></dialog><dialog id="mintDialog" aria-labelledby="mintDialogTitle"><h2 id="mintDialogTitle"></h2><form method="dialog"><button id="mintDialogClose" type="submit" autofocus></button></form></dialog>
 <script>
 const fit=width=>{
 const box=document.getElementById('layout')
@@ -295,6 +295,9 @@ function watchArtwork(){
  for(const [selector,flag] of targets){const target=document.querySelector(selector);if(target&&!doc.classList.contains(flag)){target.dataset.artFlag=flag;artObserver.observe(target)}}
 }
 function render(l){
+const mintCopy=[['点击铸造','即将开启','关闭'],['Mint','Coming Soon','Close'],['ミントする','まもなく開始','閉じる'],['민팅하기','곧 시작됩니다','닫기'],['Tạo danh tính','Sắp mở','Đóng']][l];
+$('#mintDialogTitle').textContent=mintCopy[1];$('#mintDialogClose').textContent=mintCopy[2];
+const mintBtn='<button class="role-mint" type="button" aria-haspopup="dialog" aria-controls="mintDialog">'+mintCopy[0]+'</button>';
 document.documentElement.lang=languages[l]
 document.querySelectorAll('aside button').forEach((b,i)=>b.setAttribute('aria-pressed',i===l))
 const t=rows.map(r=>r[l]),cards=t[71].split(','),map=(a,fn)=>a.map(fn).join('')
@@ -317,7 +320,7 @@ const playerBenefit='<div class="player-benefit"><p>'+t[29]+'</p><button class="
 const freeRole='<div class="role-card free-role"><i aria-hidden="true" class="role-art role-art-2"></i><div class="role-top"><span class="free-symbol" aria-hidden="true">🕹️</span><div><h3>'+freePlayer[0]+'</h3><p class="role-cost">'+freePlayer[1]+'</p></div></div><div class="player-benefit"><p class="role-action">'+freePlayer[2]+'</p><button class="mode-info" type="button" aria-label="'+freePlayer[0]+' · '+detailsLabel+'" aria-expanded="false" aria-controls="free-player-rule"><span aria-hidden="true">!</span></button></div><div class="mode-more free-rule" id="free-player-rule" hidden><ul class="free-steps">'+map(freePlayer.slice(3),step=>'<li>'+step+'</li>')+'</ul></div></div>'
 const calcLabel=['计算收益','Calculate earnings','収益を試算','수익 계산','Tính thu nhập'][l];
 const calcLink=i=>'<a class="role-calc" href="calculator.html?role='+['club','promoter','player'][i]+'&amp;lang='+languages[l]+'"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg><span>'+calcLabel+'</span></a>';
-const role='<div class="role-cards">'+map([0,1,2],i=>'<div class="role-card with-calc"><div class="role-copy"><div class="role-top"><i aria-hidden="true" class="medal medal-'+i+'"></i><div><h3>'+t[21+i]+'</h3><p class="role-cost">'+['10,000 USDT','500 USDT','1 U'][i]+'</p></div></div><p class="role-action">'+t[24+i]+'</p>'+(i===2?playerBenefit:'<p>'+t[27+i]+'</p>')+(i<2?'<small>'+t[19]+' · '+['1%','0.15%'][i]+'</small>':'')+'</div><div class="role-side">'+calcLink(i)+'<i aria-hidden="true" class="role-art role-art-'+i+'"></i></div></div>')+freeRole+'</div>'
+const role='<div class="role-cards">'+map([0,1,2],i=>'<div class="role-card with-calc"><div class="role-copy"><div class="role-top"><i aria-hidden="true" class="medal medal-'+i+'"></i><div><h3>'+t[21+i]+'</h3><p class="role-cost">'+['10,000 USDT','500 USDT','1 U'][i]+'</p></div></div><p class="role-action">'+t[24+i]+'</p>'+(i===2?playerBenefit:'<p>'+t[27+i]+'</p>')+(i<2?'<small>'+t[19]+' · '+['1%','0.15%'][i]+'</small>':'')+'</div><div class="role-side"><i aria-hidden="true" class="role-art role-art-'+i+'"></i></div><div class="role-actions">'+calcLink(i)+mintBtn+'</div></div>')+freeRole+'</div>'
 const formatPool=(x)=>l?new Intl.NumberFormat(languages[l]).format(x):({'179000000':'1.79 亿','10000000':'1,000 万','1000000':'100 万'}[x])
 const stops=rates.map((x,i)=>palette[i]+' '+rates.slice(0,i).reduce((a,b)=>a+b,0)+'% '+(i===rates.length-1?100:rates.slice(0,i+1).reduce((a,b)=>a+b,0))+'%').join(',')
 const poolLegend='<ul class="pool-list">'+map(pools,(x,i)=>'<li><span><i class="swatch" style="--color:'+palette[i]+'"></i>'+t[35+i]+'</span><b>'+formatPool(x)+' Xnome</b><small>'+rates[i].toFixed(2)+'%</small></li>')+'</ul>'
@@ -355,6 +358,7 @@ $('#current').setAttribute('aria-label',['切换语言','Change language','言�
 toggle(false)
 }
 $('article').addEventListener('click',e=>{
+ if(e.target.closest('.role-mint')){$('#mintDialog').showModal();return;}
  const b=e.target.closest('.mode-info, .details-toggle'); if(!b)return;
  const panel=document.getElementById(b.getAttribute('aria-controls'));
  const open=b.getAttribute('aria-expanded')==='true';
