@@ -160,7 +160,7 @@ section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e
 .footer-action-bar .secondary-action{border:1px solid #7c6194;background:#2a2035;color:#ffe3a5;cursor:pointer}
 .footer-action-bar .secondary-action:hover{background:#372648}
 .footer-resources{text-align:center;color:#ffe3a5;margin:10px 0 0;font-weight:650}
-.footer-resources[hidden]{display:none}.tutorial-grid{display:grid;gap:8px;text-align:left}.tutorial-item{min-width:0;border:1px solid #604a74;border-radius:12px;background:#292036;overflow:hidden}.tutorial-item summary{padding:12px 14px;cursor:pointer;font-weight:750}.tutorial-item summary:focus-visible{outline:2px solid #f3d17e;outline-offset:-3px}.tutorial-body{padding:0 10px 10px}.tutorial-player iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#15101d}.tutorial-body a{display:inline-block;margin-top:8px;color:#ffe3a5}.tutorial-body small{color:#d0bedf}
+.footer-resources[hidden]{display:none}.tutorial-grid{display:grid;gap:8px;text-align:left}.tutorial-item{min-width:0;border:1px solid #604a74;border-radius:12px;background:#292036;overflow:hidden}.tutorial-item summary{padding:12px 14px;cursor:pointer;font-weight:750}.tutorial-item summary:focus-visible{outline:2px solid #f3d17e;outline-offset:-3px}.tutorial-body{padding:0 10px 10px}.tutorial-platforms{display:flex;flex-wrap:wrap;gap:6px}.tutorial-platforms .tutorial-platform{flex:1 1 122px;min-width:0;min-height:44px;font-size:.84rem;padding:8px;text-align:center}.tutorial-platform[aria-pressed=true]{border-color:#f3cf78;color:#ffe8b4}.tutorial-player:not(:empty){margin-top:8px}.tutorial-fallback[hidden]{display:none}.tutorial-player iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#15101d}.tutorial-body a{display:inline-block;margin-top:8px;color:#ffe3a5}.tutorial-body small{color:#d0bedf}
 /* Keep the approved artwork; defer below-fold atlases until they are needed. */
 .stage{background-image:url(hero-fast.webp);background-size:100% 100%;background-position:center}
 :root.deck-loaded{--deck:url(deck.jpg)}
@@ -336,9 +336,12 @@ const joinIcons=[xnomeMark,chip(2),'<i class="join-x" aria-hidden="true">𝕏</i
 const joinSection='<section class="join-card" id="join"><h2>'+joinTitle+'</h2><div class="join-links">'+map(joinLinks,(url,i)=>'<a href="'+url.replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">'+joinIcons[i]+'<span>'+joinLabels[i]+'</span></a>')+'</div></section>'
 const footerGame=['前往游戏官网','Visit the game website','ゲーム公式サイトへ','게임 공식 사이트로','Đến trang chủ trò chơi'][l]
 const footerMore=['游戏操作教程','Game tutorials','ゲーム操作ガイド','게임 플레이 가이드','Hướng dẫn chơi'][l];
-const videoTitles=[['对战教程','邀请好友对战教程','在 YouTube 观看','中文视频'],['Battle tutorial','How to invite a friend to battle','Watch on YouTube','Chinese audio'],['対戦チュートリアル','フレンドを対戦に招待する方法','YouTube で見る','中国語音声'],['대전 튜토리얼','친구를 대전에 초대하는 방법','YouTube에서 보기','중국어 음성'],['Hướng dẫn đối chiến','Cách mời bạn bè đối chiến','Xem trên YouTube','Âm thanh tiếng Trung']][l];
-const tutorials=[['tgnA8s8VRtE','https://youtu.be/tgnA8s8VRtE?si=ljZKsBc0NP8TX6TM'],['G6LKys4A7HI','https://youtu.be/G6LKys4A7HI?si=2VF0Yogj4IREG3f1']];
-const tutorialPane=map(tutorials,([id,url],i)=>'<details class="tutorial-item" data-video="'+id+'"><summary>'+videoTitles[i]+'</summary><div class="tutorial-body"><div class="tutorial-player" data-title="'+videoTitles[i]+'"></div><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+videoTitles[2]+' ↗</a> <small>· '+videoTitles[3]+'</small></div></details>');
+const videoTitles=[['对战教程','邀请好友对战教程','哔哩哔哩（中国大陆）','YouTube（海外）','打开原视频','中文视频'],['Battle tutorial','How to invite a friend to battle','Bilibili (mainland China)','YouTube (outside mainland China)','Open original video','Chinese audio'],['対戦チュートリアル','フレンドを対戦に招待する方法','Bilibili（中国本土）','YouTube（中国本土以外）','元の動画を開く','中国語音声'],['대전 튜토리얼','친구를 대전에 초대하는 방법','빌리빌리(중국 본토)','YouTube(중국 본토 외)','원본 영상 열기','중국어 음성'],['Hướng dẫn đối chiến','Cách mời bạn bè đối chiến','Bilibili (Trung Quốc đại lục)','YouTube (ngoài Trung Quốc đại lục)','Mở video gốc','Âm thanh tiếng Trung']][l];
+const tutorials=[
+ [['BV1bUUezEEwv','https://www.bilibili.com/video/BV1bUUezEEwv/?share_source=copy_web&amp;vd_source=99c1d84369ddd491249cdb5fb2016e04'],['tgnA8s8VRtE','https://youtu.be/tgnA8s8VRtE?si=ljZKsBc0NP8TX6TM']],
+ [['BV1UUUez7EwM','https://www.bilibili.com/video/BV1UUUez7EwM/?share_source=copy_web'],['G6LKys4A7HI','https://youtu.be/G6LKys4A7HI?si=2VF0Yogj4IREG3f1']]
+];
+const tutorialPane=map(tutorials,(sources,i)=>'<details class="tutorial-item"><summary>'+videoTitles[i]+'</summary><div class="tutorial-body"><div class="tutorial-platforms">'+map(sources,([id,url],j)=>'<button type="button" class="secondary-action tutorial-platform" aria-pressed="false" data-platform="'+(j===0?'bili':'yt')+'" data-video="'+id+'" data-url="'+url+'">'+videoTitles[j+2]+'</button>')+'</div><div class="tutorial-player" data-title="'+videoTitles[i]+'"></div><div class="tutorial-fallback" hidden><a target="_blank" rel="noopener noreferrer">'+videoTitles[4]+' ↗</a> <small>· '+videoTitles[5]+'</small></div></div></details>');
 const footerActions='<div class="footer-actions"><div class="footer-action-bar"><a class="primary-action" href="https://xnome.xyz/">'+xnomeMark+footerGame+'</a><button class="secondary-action details-toggle" type="button" aria-expanded="false" aria-controls="game-resources">'+footerMore+'</button></div><div class="footer-resources tutorial-grid" id="game-resources" hidden>'+tutorialPane+'</div></div>'
 const grid=map(cards,(name,i)=>'<button onclick="zoom(this)"><i class="card" style="background-position:'+([201,570,940,1310,1678][i%5]/1879*100)+'% '+((i<5?181.5:524)/605*100)+'%"></i><span>'+String(i+1).padStart(2,'0')+' · '+name+'</span></button>')
 $('article').innerHTML='<div class="masthead"><h1>'+t[0]+'</h1><div class="brand">TAPEDOG · XNOME CLUB</div><div class="pair"><div><div class="plaque">'+t[1]+'</div></div><div class="stage" role="img" aria-label="'+t[5]+'"></div></div><div class="pair"><div class="tag">'+t[2]+' · '+t[3]+' · '+t[4]+'</div><div class="caption">'+t[5]+'<small>'+t[6]+' · LIMITED EDITION 001/500</small></div></div><a class="primary-action" href="#roles">'+['查看参与身份','Explore roles','参加区分を見る','참여 유형 보기','Xem vai trò'][l]+'</a></div>'+
@@ -366,8 +369,34 @@ $('aside').hidden=!open
 $('#current').setAttribute('aria-expanded',String(open))
 }
 $('#current').onclick=()=>toggle($('aside').hidden)
-$('article').addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains('tutorial-item'))return;const player=d.querySelector('.tutorial-player');if(!d.open){player.replaceChildren();return}d.parentElement.querySelectorAll('details[open]').forEach(other=>{if(other!==d)other.open=false});const frame=document.createElement('iframe');frame.title=player.dataset.title;frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.src='https://www.youtube-nocookie.com/embed/'+d.dataset.video;player.replaceChildren(frame)},true);
-$('article').addEventListener('click',e=>{const b=e.target.closest('[aria-controls="game-resources"]');if(b&&b.getAttribute('aria-expanded')==='false')$('#game-resources')?.querySelectorAll('details[open]').forEach(d=>{d.open=false;d.querySelector('.tutorial-player').replaceChildren()})});
+function clearTutorial(d){
+ d.querySelector('.tutorial-player').replaceChildren();
+ d.querySelector('.tutorial-fallback').hidden=true;
+ d.querySelectorAll('.tutorial-platform').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+$('article').addEventListener('toggle',e=>{
+ const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains('tutorial-item'))return;
+ if(!d.open){clearTutorial(d);return}
+ d.parentElement.querySelectorAll('details[open]').forEach(other=>{if(other!==d){other.open=false;clearTutorial(other)}});
+},true);
+$('article').addEventListener('click',e=>{
+ const b=e.target.closest('.tutorial-platform');
+ if(b){
+  const d=b.closest('.tutorial-item');
+  if(b.getAttribute('aria-pressed')==='true')return;
+  clearTutorial(d);b.setAttribute('aria-pressed','true');
+  const player=d.querySelector('.tutorial-player'),frame=document.createElement('iframe');
+  frame.title=player.dataset.title+' · '+b.textContent;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+  frame.src=b.dataset.platform==='bili'?'https://player.bilibili.com/player.html?bvid='+encodeURIComponent(b.dataset.video)+'&page=1&autoplay=0':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.video);
+  player.replaceChildren(frame);
+  const fallback=d.querySelector('.tutorial-fallback');fallback.querySelector('a').href=b.dataset.url;fallback.hidden=false;
+  return;
+ }
+ const outer=e.target.closest('[aria-controls="game-resources"]');
+ if(outer&&outer.getAttribute('aria-expanded')==='false')$('#game-resources')?.querySelectorAll('details[open]').forEach(d=>{d.open=false;clearTutorial(d)});
+});
 document.addEventListener('click',e=>{if(!e.target.closest('.picker'))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('aside').hidden){toggle(false);$('#current').focus()}})
 {const preferred=languages.indexOf(new URLSearchParams(location.search).get('lang'));render(preferred<0?0:preferred)}
