@@ -58,7 +58,7 @@ dialog{width:min(90vw,380px);text-align:center;background:#2a1e38;color:var(--in
 <p class="journey-note">同一錢包須持有 SBT 與 Xnome。按持幣量加權分配，金額依有效流水及正式規則。</p>
 </figure>
 <section class="mint" aria-labelledby="mint">
-<div class="section-head"><h2 id="mint"><i class="label-icon" aria-hidden="true">👛</i>鑄造入口</h2><span class="cost">≈ US$1 · BNB</span></div>
+<div class="section-head"><h2 id="mint"><i class="label-icon" aria-hidden="true">👛</i><span id="mint-heading-text">鑄造入口</span></h2><span class="cost">≈ US$1 · BNB</span></div>
 <p class="netlabel">支援網路</p>
 <div class="chain-grid"><div class="chain primary"><b>BSC Mainnet</b><small>Chain ID 56</small></div><div class="chain"><b>X Layer</b><small>即將推出</small></div><div class="chain"><b>ETH</b><small>即將推出</small></div></div>
 <div id="mainnet-mint"><button type="button" class="cta" disabled>BSC 主網</button></div>
@@ -166,6 +166,13 @@ const chainWaitCopy={
 zh:'正在上鏈，請稍候…',en:'Confirming on-chain. Please wait…',ja:'オンチェーンで確認中。少々お待ちください…',
 ko:'온체인 확인 중입니다. 잠시 기다려 주세요…',vi:'Đang xác nhận trên chuỗi. Vui lòng chờ…'
 };
+const ownershipCopy={
+zh:['我的 TAPEDOG 身分卡','此錢包已鑄造 TAPEDOG SBT，不能再次鑄造。','正在查詢錢包身分卡…','查看鏈上 NFT'],
+en:['My TAPEDOG identity','This wallet already owns a TAPEDOG SBT and cannot mint again.','Checking this wallet for an identity…','View NFT on-chain'],
+ja:['マイ TAPEDOG ID','このウォレットはすでに TAPEDOG SBT を保有しているため、再発行できません。','ウォレットのIDを確認中…','NFTをオンチェーンで見る'],
+ko:['내 TAPEDOG 신분증','이 지갑에는 이미 TAPEDOG SBT가 있어 다시 발급할 수 없습니다.','지갑의 신분증을 확인 중…','온체인 NFT 보기'],
+vi:['Thẻ TAPEDOG của tôi','Ví này đã sở hữu SBT TAPEDOG nên không thể đúc thêm.','Đang kiểm tra thẻ trong ví…','Xem NFT trên chuỗi']
+};
 function installMint({root,config:c,getProvider=()=>window.ethereum}) {
   const lang=document.documentElement.lang;
   const locale=lang==='zh-Hant'?'zh':lang;
@@ -191,13 +198,24 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
   const info=el('p','');info.setAttribute('aria-live','polite');
   const button=el('button',t[2],'cta');button.type='button';
   const result=el('div','');
-  root.replaceChildren(el('p',t[1]),button,meter,flow,info,status,result);
+  const priceNote=el('p',t[1]);
+  root.replaceChildren(priceNote,button,meter,flow,info,status,result);
   if(!configReady(c)){ button.disabled=true;status.textContent=t[6];return; }
-  let p,account='',epoch=0,busy=false,poll,quote;
-  const costBadge=document.querySelector('.cost');
+  let p,account='',epoch=0,busy=false,poll,quote,ownedId=0n,recheck=false;
+  const copyOwned=ownershipCopy[locale]??ownershipCopy.en;
+  const costBadge=document.querySelector('.cost'),sectionTitle=document.getElementById('mint-heading-text');
+  const baseTitle=sectionTitle?.textContent;
+  const availability=document.querySelector('[data-copy="availability"]');
+  const mintVisibility=(owned,showProgress=true)=>{
+    button.hidden=owned;priceNote.hidden=owned;
+    if(costBadge)costBadge.hidden=owned;
+    if(availability)availability.hidden=owned;
+    if(sectionTitle)sectionTitle.textContent=owned?copyOwned[0]:baseTitle;
+    meter.hidden=flow.hidden=owned&&!showProgress;
+  };
   const clearQuote=()=>{quote=null;info.textContent='';if(costBadge)costBadge.textContent='≈ US$1 · BNB';};
   const setStatus=n=>{status.textContent=t[n];};
-  const read=(data)=>rpc('eth_call',[{to:c.contract,data},'latest']);
+  const read=(data)=>pendingRead('eth_call',[{to:c.contract,data},'latest']);
   const num=async(data)=>BigInt(await read(data));
   const rpc=(method,params=[])=>p.request({method,params});
   const pendingRead=(method,params=[])=>{
@@ -205,23 +223,25 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     return Promise.race([Promise.resolve().then(()=>rpc(method,params)),
       new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('read timeout')),12000);})]).finally(()=>clearTimeout(timer));
   };
-  const network=async()=>BigInt(await rpc('eth_chainId'))===BigInt(chain);
+  const network=async()=>BigInt(await pendingRead('eth_chainId'))===BigInt(chain);
   const active=async(e,a)=>{
-    if(e!==epoch||!await network()||!equal((await rpc('eth_accounts'))[0],a)||e!==epoch)throw Error('wallet');
+    if(e!==epoch||!await network()||!equal((await pendingRead('eth_accounts'))[0],a)||e!==epoch)throw Error('wallet');
   };
   const stop=()=>{clearTimeout(poll);};
   const reset=()=>{
-    epoch++;account='';stop();clearQuote();flowStage(0);result.replaceChildren();button.hidden=false;button.textContent=t[2];setStatus(9);
+    epoch++;account='';ownedId=0n;stop();clearQuote();flowStage(0);result.replaceChildren();
+    mintVisibility(false);button.textContent=t[2];setStatus(9);
+    if(busy)recheck=true;else void checkExisting();
   };
   const select=()=>{
     if(p)return p;
     const candidate=getProvider();
     if(!candidate?.request)return null;
-    p=candidate;p.on?.('chainChanged',reset);p.on?.('accountsChanged',reset);return p;
+    p=candidate;p.on?.('chainChanged',reset);p.on?.('accountsChanged',reset);p.on?.('disconnect',reset);return p;
   };
   const key=a=>['tapedog-bsc-mainnet-v1',c.contract.toLowerCase(),a.toLowerCase()].join(':');
   const verify=async()=>{
-    const codes=await Promise.all([c.contract,c.renderer,c.treasury,c.feed].map(a=>rpc('eth_getCode',[a,'latest'])));
+    const codes=await Promise.all([c.contract,c.renderer,c.treasury,c.feed].map(a=>pendingRead('eth_getCode',[a,'latest'])));
     if(codes.some(code=>!codeHex(code)))throw Error('verify');
     for(const [i,h] of Object.entries([c.runtimeSha256,c.rendererSha256])) {
       if(!equal('0x'+hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(codes[i].slice(2))))),h))
@@ -265,18 +285,19 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     stagedCard.append(closedCard());
     result.replaceChildren(stagedCard,link(t[5],explorer+'tx/'+tx));
   };
-  const show=async(id,e,a)=>{
+  const show=async(id,e,a,existing)=>{
     const suffix=word(id);
     const [owner,locked]=await Promise.all([num(S.owner+suffix),num(S.locked+suffix)]);
     if(owner!==BigInt(a)||locked!==1n)throw Error('wallet');
-    await active(e,a);localStorage.removeItem(key(a));stop();clearQuote();flowStage(6);button.hidden=true;setStatus(14);
+    await active(e,a);ownedId=id;try{localStorage.removeItem(key(a));}catch{}stop();clearQuote();
+    flowStage(6);mintVisibility(true,!existing);status.textContent=copyOwned[1];
     const idLabel='EU-'+id.toString().padStart(6,'0');
     const card=stagedCard?.isConnected?stagedCard:el('div','','mint-result-card');
     stagedCard=null;stagedTx=null;card.removeAttribute('aria-hidden');
     const retry=el('button',reveal[1],'subtle reveal-retry');retry.type='button';retry.hidden=true;
     const cardStatus=el('p','','disclaimer');cardStatus.setAttribute('role','status');
     const actualId=el('p',idLabel);actualId.style.textAlign='center';
-    result.replaceChildren(card,cardStatus,retry,actualId,link(t[16],explorer+'token/'+c.contract+'?a='+id.toString()),
+    result.replaceChildren(card,cardStatus,retry,actualId,link(copyOwned[3],explorer+'token/'+c.contract+'?a='+id.toString()),
       link(t[17],'https://xnome.xyz/','cta game-cta'));
     const current=()=>epoch===e&&equal(account,a)&&card.isConnected;
     let loading=false;
@@ -304,7 +325,7 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
       if(epoch!==e||!equal(account,a)||!localStorage.getItem(key(a)))return;
       if(busy){waitForReceipt(e,a);return;}
       busy=true;
-      try{await refresh(e,a);}catch{waitForReceipt(e,a);}finally{busy=false;}
+      try{await refresh(e,a);}catch{if(epoch===e)waitForReceipt(e,a);}finally{releaseBusy();}
     },4000);
   };
   const refresh=async(e,a)=>{
@@ -312,7 +333,10 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     // Always read the on-chain identity first; local storage is only a duplicate-payment guard.
     const id=await num(S.identity+word(a));
     await active(e,a);
-    if(id){await show(id,e,a);return true;}
+    if(id){
+      let submitted=false;try{submitted=Boolean(localStorage.getItem(key(a)));}catch{}
+      await show(id,e,a,!submitted);return true;
+    }
     
     const raw=localStorage.getItem(key(a));
     const pending=raw?JSON.parse(raw):null;
@@ -347,11 +371,41 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     if(costBadge)costBadge.textContent=amount(cost)+' BNB';
     button.textContent=t[4];
   };
+  const releaseBusy=()=>{
+    busy=false;button.disabled=false;
+    if(recheck){recheck=false;void checkExisting();}
+  };
+  async function checkExisting(){
+    if(busy){recheck=true;return;}
+    if(!select())return;
+    const e=epoch,old=status.textContent;
+    busy=true;button.disabled=true;
+    if(!ownedId)status.textContent=copyOwned[2];
+    try{
+      const [onChain,accounts]=await Promise.all([network(),pendingRead('eth_accounts')]);
+      if(e!==epoch)return;
+      const a=accounts?.[0];
+      if(!address(a)||!onChain){if(e===epoch)status.textContent=address(a)?t[8]:old===t[9]?'':old;return;}
+      if(ownedId&&equal(a,account)){status.textContent=copyOwned[1];return;}
+      const id=await num(S.identity+word(a));
+      await active(e,a);
+      let pending=false;try{pending=Boolean(localStorage.getItem(key(a)));}catch{}
+      if(!id&&!pending){status.textContent=old===t[9]?'':old;return;}
+      await verify();await active(e,a);account=a;
+      if(id)await show(id,e,a,!pending);
+      else await refresh(e,a);
+    }catch(err){
+      if(e===epoch){
+        status.textContent=err?.message==='verify'?t[10]:t[23];
+        if(!ownedId){account='';mintVisibility(false);}
+      }
+    }finally{releaseBusy();}
+  }
   button.addEventListener('click',async()=>{
-    if(busy)return;
+    if(busy||ownedId)return;
     flowStage(1);
     if(!select()){flowStage(0);setStatus(7);return;}
-    busy=true;button.disabled=true;status.textContent='';
+    busy=true;button.disabled=true;status.textContent='';let sendEpoch;
     try{
       if(!await network()){
         try {
@@ -370,7 +424,7 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
         if(!address(a))throw Error('wallet');
         const e=epoch;await active(e,a);await verify();await active(e,a);account=a;
       }
-      const e=epoch,a=account,k=key(a);
+      const e=epoch,a=account,k=key(a);sendEpoch=e;
       if(await refresh(e,a))return;
       if(!quote)await getQuote(e,a);
       flowStage(3);
@@ -393,10 +447,10 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
           const reply=await rpc('eth_sendTransaction',[tx]);
           const txHash=[reply,reply?.result,reply?.hash,reply?.transactionHash].find(hash);
           if(!txHash){if(userRejected(reply))throw reply;throw Error('pending');}
-          localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));showChainWait(txHash);
+          localStorage.setItem(k,JSON.stringify({...pending,tx:txHash}));if(epoch===e)showChainWait(txHash);
         }catch(err){
           if(userRejected(err)){
-            localStorage.removeItem(k);stop();result.replaceChildren();
+            localStorage.removeItem(k);if(epoch===e){stop();result.replaceChildren();}
           }else{
             waitForReceipt(e,a);
           }
@@ -406,13 +460,17 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
       if(globalThis.navigator?.locks)await navigator.locks.request(k,send);else await send();
       if(e===epoch)await refresh(e,a);
     }catch(err){
+      if(sendEpoch!==undefined&&epoch!==sendEpoch)return;
       if(userRejected(err)){flowStage(0);status.textContent=resume[0];clearQuote();button.textContent=account?t[3]:t[2];}
       else if(err?.message==='verify'){setStatus(10);resetAfterFailure();}
       else if(account&&localStorage.getItem(key(account))){const saved=JSON.parse(localStorage.getItem(key(account)));if(hash(saved?.tx))showChainWait(saved.tx);else {flowStage(4,3);status.textContent=resume[2];}button.textContent=t[5];waitForReceipt(epoch,account);}
       else {flowStage(0);setStatus(23);clearQuote();button.textContent=account?t[3]:t[2];}
-    }finally{button.disabled=false;busy=false;}
+    }finally{releaseBusy();}
   });
-  function resetAfterFailure(){account='';clearQuote();flowStage(0);button.textContent=t[2];}
+  window.addEventListener?.('ethereum#initialized',()=>{void checkExisting();},{once:true});
+  window.addEventListener?.('pageshow',e=>{if(e.persisted)reset();});
+  void checkExisting();
+  function resetAfterFailure(){account='';ownedId=0n;clearQuote();flowStage(0);mintVisibility(false);button.textContent=t[2];}
 }
 
 const config=Object.freeze({"contract": "0x378e9F4FC5385Cb6F944B098f17fEC90E4edAC1C", "renderer": "0xD1Cc2C012B9a6218d603C1f01F9E9BA7F2DEBdDe", "runtimeSha256": "0xa1edcf3f0a54b66ff092dc919c8f7ff844630fc38c86ddf015b4232c1f1f6a74", "rendererSha256": "0x35dee11c22b065d254686d15b24c2556e566e937a7f96074732ae289fdb0cba4", "treasury": "0x265c3EC01af6798292Baa63128360ba29AF6a953", "feed": "0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE", "maxOracleAge": 120, "enabled": true});
