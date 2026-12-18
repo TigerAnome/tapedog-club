@@ -43,6 +43,9 @@ dialog{width:min(90vw,380px);text-align:center;background:#2a1e38;color:var(--in
 #mainnet-mint a:not(.cta){display:block;color:var(--muted);font-size:.8rem;text-align:center;margin:12px}
 #mainnet-mint a.cta{text-decoration:none;text-align:center;display:grid;place-items:center}#mainnet-mint a.game-cta{background:linear-gradient(180deg,#a6ed95,#60c777);color:#102c1c;border:1px solid #a6ed95;font-weight:850}#mainnet-mint a.game-cta:focus-visible{outline:2px solid #d3ffc4;outline-offset:3px}
 
+.network-dropdown{font:inherit;font-size:.86rem;max-width:52vw;min-height:40px;padding-right:.65rem;background-color:#251b31;color:#f9d992;cursor:pointer}
+.network-tile{text-decoration:none;color:inherit}
+.network-tile:focus-visible,.network-dropdown:focus-visible{outline:2px solid #f8d78e;outline-offset:3px}
 </style></head>
 <body>
 <header><a class="brand" id="home-link" href="./?skipIntro=1"><img src="data:image/webp;base64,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" alt="">TAPEDOG</a><span class="preview-flag" data-copy="status">BSC 主網</span></header>
@@ -93,7 +96,9 @@ const xlayerConfig=Object.freeze({
   // Expected renderer geometry. The runtime hashes above remain the activation gate.
   cardSize:[128,128], layouts:[[[0,0,128,128],[2,25,124,88],[2,25,124,88],[2,25,124,88]]], directPNG:false
 });
-const xlayer=new URLSearchParams(location.search).get('chain')==='xlayer';
+const chainParam=new URLSearchParams(location.search).get('chain');
+const selectedNetwork=chainParam==='xlayer'?'xlayer':chainParam==='eth'?'eth':'bsc';
+const xlayer=selectedNetwork==='xlayer', ethereum=selectedNetwork==='eth';
 const currency=xlayer?'OKB':'BNB';
 const chainName=xlayer?'X Layer':'BNB Smart Chain';
 const idPrefix=xlayer?'XL-':'EU-';
@@ -133,34 +138,52 @@ function extractXLayers(uri,idLabel,c){
   if(!imgs.length||!c.layouts.some(l=>l.length===imgs.length&&l.every((q,i)=>q.join(',')===[imgs[i].x,imgs[i].y,imgs[i].w,imgs[i].h].join(','))))throw Error('card');
   return imgs;
 }
+const networkCopy={
+  zh:['選擇網路','BSC 主網','X Layer 主網','以太坊主網','即將推出','以太坊鑄造尚未開放。請切換至 BSC 或 X Layer 鑄造。'],
+  en:['Select network','BSC Mainnet','X Layer Mainnet','Ethereum Mainnet','Coming soon','Ethereum minting is not open yet. Choose BSC or X Layer to mint.'],
+  ja:['ネットワークを選択','BSC メインネット','X Layer メインネット','Ethereum メインネット','近日公開','Ethereum の発行はまだ開始されていません。BSC または X Layer を選択してください。'],
+  ko:['네트워크 선택','BSC 메인넷','X Layer 메인넷','이더리움 메인넷','출시 예정','이더리움 발급은 아직 시작되지 않았습니다. BSC 또는 X Layer를 선택하세요.'],
+  vi:['Chọn mạng','Mạng chính BSC','Mạng chính X Layer','Mạng chính Ethereum','Sắp ra mắt','Chưa mở đúc trên Ethereum. Hãy chọn BSC hoặc X Layer để đúc.']
+};
+function networkURL(network, scrollToMint=false){
+  if(!['bsc','xlayer','eth'].includes(network))return '';
+  const url=new URL(location.href);
+  if(network==='bsc')url.searchParams.delete('chain');else url.searchParams.set('chain',network);
+  url.hash=scrollToMint?'mint-heading-text':'';
+  return url.href;
+}
 function configureLayerPicker(c,locale){
   const grid=document.querySelector('.chain-grid'), tiles=grid?.children;
-  if(!tiles||tiles.length<2)return;
   const ready=xlayerConfig.enabled&&address(xlayerConfig.contract)&&address(xlayerConfig.renderer)&&
     hash(xlayerConfig.runtimeSha256)&&hash(xlayerConfig.rendererSha256)&&equal(xlayerConfig.treasury,treasuryApproved)&&
     Number.isInteger(xlayerConfig.maxOracleAge)&&xlayerConfig.maxOracleAge>0&&xlayerConfig.maxOracleAge<=3600&&
     (xlayerConfig.layouts.length>0||xlayerConfig.directPNG);
-  const t=selectNetworkCopy[locale]??selectNetworkCopy.en;
-  if(xlayer){
-    const badge=document.querySelector('.preview-flag'), cost=document.querySelector('.cost');
-    if(badge)badge.textContent=t[0];
-    if(cost)cost.textContent='≈ US$1 · OKB';
-    tiles[0].classList.remove('primary');tiles[1].classList.add('primary');
-    tiles[1].querySelector('small').textContent='Chain ID 196';
+  const names=networkCopy[locale]??networkCopy.en;
+  const badge=document.querySelector('.preview-flag'), cost=document.querySelector('.cost');
+  if(xlayer&&cost)cost.textContent='≈ US$1 · OKB';
+  if(ethereum&&cost)cost.hidden=true;
+  if(badge){
+    const dropdown=document.createElement('select');dropdown.className='preview-flag network-dropdown';dropdown.id='mint-network-select';
+    dropdown.setAttribute('aria-label',names[0]);
+    ['bsc','xlayer','eth'].forEach((network,i)=>{
+      const option=document.createElement('option');option.value=network;
+      option.textContent=names[i+1]+(network==='eth'||(network==='xlayer'&&!ready)?' · '+names[4]:'');
+      dropdown.append(option);
+    });
+    dropdown.value=selectedNetwork;
+    dropdown.addEventListener('change',()=>{const next=networkURL(dropdown.value);if(next)location.assign(next);});
+    badge.replaceWith(dropdown);
   }
-  if(!ready&&!xlayer)return; // Keep the default BSC grid and operation literally unchanged before release.
-  function tileLink(i,network,selected){
-    const tile=tiles[i], a=document.createElement('a'), url=new URL(location.href);
-    if(network==='xlayer')url.searchParams.set('chain','xlayer');else url.searchParams.delete('chain');
-    a.href=url.toString();a.className=tile.className;a.style.textDecoration='none';a.style.color='inherit';
+  if(!tiles||tiles.length<3)return;
+  ['bsc','xlayer','eth'].forEach((network,i)=>{
+    const tile=tiles[i], a=document.createElement('a'), selected=selectedNetwork===network;
+    if(network==='xlayer'&&ready){const small=tile.querySelector('small');if(small)small.textContent='Chain ID 196';}
+    a.href=networkURL(network,true);a.className=tile.className;a.classList.toggle('primary',selected);
+    a.classList.add('network-tile');
     if(selected)a.setAttribute('aria-current','page');
+    if(network==='eth')a.setAttribute('aria-label',names[3]+' · '+names[4]);
     a.append(...tile.childNodes);tile.replaceWith(a);
-  }
-  tileLink(0,'bsc',!xlayer);
-  if(ready){
-    tiles[1].querySelector('small').textContent='Chain ID 196';
-    tileLink(1,'xlayer',xlayer);
-  }
+  });
 }
 
 const chain=xlayer?'0xc4':'0x38';
@@ -263,6 +286,13 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
     t[0]=x[0];t[1]=x[1];t[8]=x[2];t[6]=x[3];
   }
   configureLayerPicker(c,locale);
+  if(ethereum){
+    const names=networkCopy[locale]??networkCopy.en;
+    const message=document.createElement('p');message.setAttribute('role','status');message.textContent=names[5];
+    const title=document.getElementById('mint-heading-text');if(title)title.textContent=names[3];
+    const availability=document.querySelector('[data-copy="availability"]');if(availability)availability.hidden=true;
+    root.replaceChildren(message);return; // Ethereum preview: no wallet selection, quoting or sending.
+  }
 
   const el=(tag,value,cls)=>Object.assign(document.createElement(tag),{textContent:value,...(cls?{className:cls}:{})});
   const f=(flowCopy[locale]??flowCopy.en).map(s=>xlayer?s.replace('BNB','OKB'):s);
@@ -580,5 +610,5 @@ function installMint({root,config:c,getProvider=()=>window.ethereum}) {
 }
 
 const config=Object.freeze({"contract": "0x378e9F4FC5385Cb6F944B098f17fEC90E4edAC1C", "renderer": "0xD1Cc2C012B9a6218d603C1f01F9E9BA7F2DEBdDe", "runtimeSha256": "0xa1edcf3f0a54b66ff092dc919c8f7ff844630fc38c86ddf015b4232c1f1f6a74", "rendererSha256": "0x35dee11c22b065d254686d15b24c2556e566e937a7f96074732ae289fdb0cba4", "treasury": "0x265c3EC01af6798292Baa63128360ba29AF6a953", "feed": "0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE", "maxOracleAge": 120, "enabled": true});
-installMint({root:document.getElementById('mainnet-mint'),config:xlayer?xlayerConfig:config});
+installMint({root:document.getElementById('mainnet-mint'),config:ethereum?null:xlayer?xlayerConfig:config});
 </script></body></html>
