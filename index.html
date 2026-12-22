@@ -343,6 +343,13 @@ section .promo-note,section .promo-swipe{font-size:13px;line-height:1.6;color:#e
   #mintDialogTitle { margin: 0 auto 20px; padding: 0; border: 0; background: none; max-width: 100%; font-size: 1.52rem; line-height: 1.3; }
   #mintDialogClose { min-width: 116px; min-height: 44px; padding: 8px 18px; font-size: .95rem; }
 }
+/* Nano Banana 3 reference: raised chart faces, beveled edges, shaded depth. Data geometry remains native. */
+.token-pie{position:relative;isolation:isolate;aspect-ratio:1.26;border:1px solid rgba(255,230,176,.78);box-shadow:0 1px 0 #b98a3c,0 2px 0 #b78a3d,0 3px 0 #b48739,0 4px 0 #af8035,0 5px 0 #a97b33,0 6px 0 #a67932,0 7px 0 #a1762e,0 8px 0 #9b712b,0 9px 0 #926928,0 10px 0 #8f6626,0 11px 0 #886124,0 12px 0 #805a23,0 19px 22px rgba(5,2,12,.44);margin-bottom:34px}
+.token-pie::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.22),transparent 48%,rgba(73,38,0,.07));box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 2px rgba(116,67,14,.18)}
+.fee-strip{height:22px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.36),0 6px 8px rgba(5,2,12,.3);background:#171320;gap:2px}
+.fee-strip i{background-image:linear-gradient(to bottom,rgba(255,255,255,.26) 0%,rgba(255,255,255,.09) 18%,transparent 49%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.22) 64%,rgba(0,0,0,.29) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 1px 0 0 rgba(255,255,255,.12)}
+@media(min-width:1024px){#layout .token-pie{margin:4px auto 20px}#layout .fee-strip{margin-bottom:10px}}
+
 </style>
 <body><!-- Calculator icon: https://lucide.dev/icons/calculator
 ISC License
